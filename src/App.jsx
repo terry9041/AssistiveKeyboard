@@ -22,7 +22,7 @@ export default function InteractiveKeyboard() {
       setText((prev) => prev + key);
     }
     // Automatically go back to group selection after pressing a key
-    setSelectedGroup(null);
+    if (key !== "SPACE" && key !== "BACK") setSelectedGroup(null);
   };
 
   return (
