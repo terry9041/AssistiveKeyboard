@@ -12,7 +12,7 @@ Add a 1-2 line summary of your project here.
 
 ## Important Links
 
-| [Timesheet](https://google.com) | [Slack channel](https://google.com) | [Project report](https://google.com) |
+| [Timesheet](https://1sfu-my.sharepoint.com/:x:/g/personal/hamarneh_sfu_ca/EYLoITjG9LdCgTSV3OqsmlMBaAJyqy889ZjZqkhl6pIWCQ?e=m4BZTq) | [Slack channel](https://cmpt340spring2025.slack.com/archives/C0870N9F8ES) | [Project report](https://www.overleaf.com/5663815226shwxhbsybrbm#defc1a) |
 |-----------|---------------|-------------------------|
 
 
