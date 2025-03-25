@@ -79,7 +79,7 @@ export default function InteractiveKeyboard() {
                 {/* Back button to return to group selection */}
                 <button
                   onClick={() => setSelectedGroup(null)}
-                  className="p-8 text-3xl bg-gray-500 text-white border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-full"
+                  className="p-8 text-3xl bg-gray-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-full"
                 >
                   Back
                 </button>
@@ -91,13 +91,13 @@ export default function InteractiveKeyboard() {
           <div className="h-1/5 flex justify-center gap-6">
             <button
               onClick={() => handleKeyPress("SPACE")}
-              className="p-8 text-2xl bg-gray-500 text-white border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-1/2"
+              className="p-8 text-2xl bg-gray-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-1/2"
             >
               Space
             </button>
             <button
               onClick={() => handleKeyPress("BACK")}
-              className="p-8 text-2xl bg-red-500 text-white border border-gray-400 rounded-lg shadow-md hover:bg-red-600 active:bg-red-700 w-1/2"
+              className="p-8 text-2xl bg-red-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-red-600 active:bg-red-700 w-1/2"
             >
               Backspace
             </button>
