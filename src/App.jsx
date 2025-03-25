@@ -42,13 +42,13 @@ export default function InteractiveKeyboard() {
       </div>
 
       {/* Keyboard section */}
-      <div className="flex flex-row border-4 border-indigo-600 bg-gray-200 h-1/2">
+      <div className="flex flex-row border-4 border-indigo-600 bg-gray-200 h-3/5">
         {/* Left section - Keyboard (2/3 width) */}
         <div className="w-2/3 flex flex-col p-6">
           <div className="h-4/5 flex flex-col justify-center items-center">
             {!selectedGroup ? (
               // Group selection screen
-              <div className="grid grid-cols-2 gap-6 w-full">
+              <div className="grid grid-cols-2 gap-4 w-full">
                 {Object.keys(keyGroups).map((group) => (
                   <button
                     key={group}
@@ -65,7 +65,7 @@ export default function InteractiveKeyboard() {
             ) : (
               // Key selection within a group
               <div className="flex flex-col w-full">
-                <div className="grid grid-cols-4 gap-6 w-full mb-6">
+                <div className="grid grid-cols-4 gap-6 w-full mb-4">
                   {[...keyGroups[selectedGroup]].map((key) => (
                     <button
                       key={key}
