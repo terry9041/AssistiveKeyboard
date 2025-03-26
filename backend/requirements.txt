@@ -1,0 +1,6 @@
+fastapi[standard]
+textblob
+google-genai
+python-dotenv
+nltk
+rapidfuzz
