@@ -7,8 +7,20 @@ from models.autosuggestions import SentenceSuggestionGenerationInput, TokenSugge
 import uvicorn
 import os
 
+APP_TITLE = 'Medical Text Correction and Suggestion API'
+APP_DESCRIPTION = '''
+This API provides the following functionalities:
+- Autocorrect medical text
+- Generate sentence suggestions based on the input sentence and care category
+- Generate token suggestions based on the input token
+- Get common medical phrases
+'''
+
 # define the FastAPI app instance
-app = FastAPI()
+app = FastAPI(
+    title=APP_TITLE,
+    description=APP_DESCRIPTION,
+)
 
 # define the cors configuration for FE communication with the server
 origins_allowed: list[str] = [os.getenv('FRONTEND_APP_URL')]
