@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import useWebGazer from "./hooks/eyetracker";
+import { useRef, useEffect } from "react";
 
 export default function InteractiveKeyboard() {
   const [text, setText] = useState("");
@@ -24,6 +26,8 @@ export default function InteractiveKeyboard() {
     // Automatically go back to group selection after pressing a key
     if (key !== "SPACE" && key !== "BACK") setSelectedGroup(null);
   };
+
+  useWebGazer((gaze) => {});
 
   return (
     <div className="flex flex-col h-screen">
