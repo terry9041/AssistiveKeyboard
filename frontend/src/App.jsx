@@ -31,7 +31,7 @@ export default function InteractiveKeyboard() {
     if (key !== "SPACE" && key !== "BACK") setSelectedGroup(null);
   };
 
-
+  //TODO: create a toggle eye tracking button and a callibration step
   useWebGazer((gaze) => {
       const buttons = document.querySelectorAll("button");
 
