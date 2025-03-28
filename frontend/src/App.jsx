@@ -10,7 +10,6 @@ export default function InteractiveKeyboard() {
   const dwellTime = 500; //in milliseconds
   const gazeStartTimeRef = useRef(null);
   const currentTargetRef = useRef(null);
-  const buttons = document.querySelectorAll("button");
 
   const keyGroups = {
     QWERTYUIOP: "QWERTYUIOP",
@@ -34,6 +33,8 @@ export default function InteractiveKeyboard() {
 
 
   useWebGazer((gaze) => {
+      const buttons = document.querySelectorAll("button");
+
       for (const btn of buttons) {
         const rect = btn.getBoundingClientRect();
         const { x, y } = gaze;
@@ -42,6 +43,7 @@ export default function InteractiveKeyboard() {
           x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 
         if (inBounds) {
+          btn.classList.add("gaze-hover");
           if (currentTargetRef.current !== btn) {
             currentTargetRef.current = btn;
             gazeStartTimeRef.current = Date.now();
@@ -51,6 +53,8 @@ export default function InteractiveKeyboard() {
             currentTargetRef.current = null;
           }
           return;
+        } else {
+          btn.classList.remove("gaze-hover");
         }
       }
     currentTargetRef.current = null;

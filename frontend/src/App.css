@@ -41,4 +41,11 @@
   color: #888;
 }
 
+.gaze-hover {
+  outline: 4px solid rgb(76, 76, 222);
+  background-color: rgb(96, 96, 148);
+  outline-offset: 2px;
+  transition: outline 0.1s ease-in-out;
+}
+
 @import "tailwindcss";
