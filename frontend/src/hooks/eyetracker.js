@@ -15,7 +15,8 @@ export default function useWebGazer(onGaze) {
     window.webgazer
       .setGazeListener((data) => {
         if (data && onGaze) {
-          onGaze(data);
+            onGaze(data);
+            console.log(data)
         }
       })
       .begin()

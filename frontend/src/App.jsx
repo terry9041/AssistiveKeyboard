@@ -7,6 +7,11 @@ export default function InteractiveKeyboard() {
   const [text, setText] = useState("");
   const [selectedGroup, setSelectedGroup] = useState(null);
 
+  const dwellTime = 500; //in milliseconds
+  const gazeStartTimeRef = useRef(null);
+  const currentTargetRef = useRef(null);
+  const buttons = document.querySelectorAll("button");
+
   const keyGroups = {
     QWERTYUIOP: "QWERTYUIOP",
     ASDFGHJKL: "ASDFGHJKL",
@@ -27,7 +32,30 @@ export default function InteractiveKeyboard() {
     if (key !== "SPACE" && key !== "BACK") setSelectedGroup(null);
   };
 
-  useWebGazer((gaze) => {});
+
+  useWebGazer((gaze) => {
+      for (const btn of buttons) {
+        const rect = btn.getBoundingClientRect();
+        const { x, y } = gaze;
+
+        const inBounds =
+          x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+
+        if (inBounds) {
+          if (currentTargetRef.current !== btn) {
+            currentTargetRef.current = btn;
+            gazeStartTimeRef.current = Date.now();
+          } else if (Date.now() - gazeStartTimeRef.current > dwellTime) {
+            btn.click();
+            gazeStartTimeRef.current = null;
+            currentTargetRef.current = null;
+          }
+          return;
+        }
+      }
+    currentTargetRef.current = null;
+    gazeStartTimeRef.current = null;
+  }); 
 
   return (
     <div className="flex flex-col h-screen">
