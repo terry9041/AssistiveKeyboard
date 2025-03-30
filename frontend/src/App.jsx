@@ -45,14 +45,13 @@ const App = () => {
             },
           }
         );
-        setSuggestions(response?.data?.data?.suggestions || []); // 👈 Save to state
+        setSuggestions(response?.data?.data?.suggestions || []); // Save to state
       } catch (error) {
         console.error('API error:', error);
       }
     };
 
     sendTextToAPI();
-    console.warn('suggestions', suggestions);
   }, [text]);
 
   function formatCategory(name) {
