@@ -8,8 +8,11 @@ from nltk.corpus import words as nltk_words
 
 load_dotenv()
 
-# define word corpus of Enligh data
-ENGLISH_WORDS = set(nltk_words.words())
+# define word corpus of Enligh data including common words
+ENGLISH_WORDS = []
+with open('./data/common_english_words.txt', mode='r') as file:
+    ENGLISH_WORDS = file.read().splitlines()
+
 
 # define constant for Gemini API key
 GOOGLE_GEMINI_API_KEY = os.environ.get('GOOGLE_GENAI_API_KEY')
@@ -24,6 +27,7 @@ You will be given the input sentence they have typed so far, and you must genera
 The format should be a JSON array of strings.
 Its important to keep in mind that suggestions relevant to the care category should be prioritized.
 '''
+GEMINI_MODEL_NAME = 'gemini-2.0-flash'
 
 
 def build_ai_system_config(patient_care_category: str):
@@ -39,7 +43,7 @@ def build_ai_system_config(patient_care_category: str):
 def get_sentence_suggestions_given_sentence(sentence: str, patient_care_categort: str = "general") -> list[str]:
     system_config = build_ai_system_config(patient_care_categort)
     response = gemini_client.models.generate_content(
-        model="gemini-2.0-flash",
+        model=GEMINI_MODEL_NAME,
         config=system_config,
         contents=sentence
     )
@@ -48,16 +52,14 @@ def get_sentence_suggestions_given_sentence(sentence: str, patient_care_categort
 
 
 def get_top_k_token_predictions(current_token: str, k: int = 4) -> list[str]:
-    fuzzy_matches = rapidfuzz.process.extract(
-        current_token, ENGLISH_WORDS, limit=k)
+    cleaned_token = current_token.strip().lower()
+    matching_tokens: list[str] = []
 
-    return [match[0] for match in fuzzy_matches]
+    for word in ENGLISH_WORDS:
+        if rapidfuzz.fuzz.ratio(cleaned_token, word) > 80 or word.startswith(cleaned_token):
+            matching_tokens.append(word)
 
+        if len(matching_tokens) >= k:
+            break
 
-def get_common_medical_phrases(filepath: str) -> dict:
-    medical_phrases = None
-    with open(filepath, mode='r') as file:
-        contents = file.read()
-        medical_phrases = json.loads(contents)
-
-        return medical_phrases
+    return matching_tokens

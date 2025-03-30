@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
-from utils.autosuggestions import get_common_medical_phrases, get_sentence_suggestions_given_sentence, get_top_k_token_predictions
+from utils.autosuggestions import get_sentence_suggestions_given_sentence, get_top_k_token_predictions
 from utils.autocorrections import autocorrect_text, is_text_already_correct
 from models.autosuggestions import SentenceSuggestionGenerationInput, TokenSuggestionGenerationInput
 import uvicorn
@@ -53,13 +53,6 @@ def handle_get_autocorrections(text: str):
 
 @app.post('/autosuggestions/sentences')
 def handle_get_sentence_suggestions_with_ai(body: SentenceSuggestionGenerationInput):
-    # if not is_text_already_correct(body.sentence):
-    #     return {
-    #         "success": "error",
-    #         "message": "The sentence is not correct. Please correct it first.",
-    #         "data": None
-    #     }
-
     suggestion_result = get_sentence_suggestions_given_sentence(
         body.sentence, body.care_category)
 
@@ -83,16 +76,6 @@ def handle_get_token_suggestions(body: TokenSuggestionGenerationInput):
             "original_token": body.current_token,
             "suggestions": token_suggestions
         }
-    }
-
-
-@app.get('/autosuggestions/common-phrases')
-def handle_get_common_phrases():
-    medical_phrases = get_common_medical_phrases(
-        filepath="data/medical_phrases.json")
-    return {
-        "success": "ok",
-        "data": medical_phrases
     }
 
 
