@@ -68,3 +68,12 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+#webgazerVideoContainer {
+  position: fixed !important;
+  bottom: 0px !important;
+  right: 0px !important;
+  top: auto !important;
+  left: auto !important;
+}
+

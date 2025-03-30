@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
-import './App.css';
 import KeyboardOutput from './components/KeyboardOutput';
 import KeyboardGroups from './components/KeyboardGroups';
 import SentenceSuggestions from './components/SentenceSuggestions';
 import { fetchCommonPhrases } from './utils/api';
 import { capitalize } from './utils/strings';
 import axios from 'axios'; // or use fetch if you prefer
+import "./App.css";
+import useWebGazer from "./hooks/eyetracker";
+import { useRef, useEffect, useState } from "react";
+
 
 const App = () => {
   const [text, setText] = useState('');
@@ -14,9 +16,21 @@ const App = () => {
   const [highContrast, setHighContrast] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
 
+
+  const dwellTime = 500; //in milliseconds
+  const gazeStartTimeRef = useRef(null);
+  const currentTargetRef = useRef(null);
+
+  const keyGroups = {
+    QWERTYUIOP: "QWERTYUIOP",
+    ASDFGHJKL: "ASDFGHJKL",
+    ZXCVBNM: "ZXCVBNM",
+    numbers: "1234567890",
+    punctuation: "!@#$%^&,.?",
+  };
+
   useEffect(() => {
     if (!text) return;
-
     const sendTextToAPI = async () => {
       try {
         const response = await axios.post(
@@ -57,6 +71,36 @@ const App = () => {
     'emergency',
     'obstetrics',
   ];
+
+  //TODO: create a toggle eye tracking button and a callibration step
+  useWebGazer((gaze) => {
+      const buttons = document.querySelectorAll("button");
+
+      for (const btn of buttons) {
+        const rect = btn.getBoundingClientRect();
+        const { x, y } = gaze;
+
+        const inBounds =
+          x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+
+        if (inBounds) {
+          btn.classList.add("gaze-hover");
+          if (currentTargetRef.current !== btn) {
+            currentTargetRef.current = btn;
+            gazeStartTimeRef.current = Date.now();
+          } else if (Date.now() - gazeStartTimeRef.current > dwellTime) {
+            btn.click();
+            gazeStartTimeRef.current = null;
+            currentTargetRef.current = null;
+          }
+          return;
+        } else {
+          btn.classList.remove("gaze-hover");
+        }
+      }
+    currentTargetRef.current = null;
+    gazeStartTimeRef.current = null;
+  }); 
 
   return (
     <div className={`flex flex-col h-screen ${highContrast ? 'high-contrast' : ''}`}>
