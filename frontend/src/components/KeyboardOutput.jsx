@@ -12,7 +12,7 @@ const KeyboardOutput = ({ text }) => {
   return (
     <div className="flex-1 bg-gray-100 flex items-center justify-center">
       <div className="flex flex-col space-y-2 w-4/5 relative">
-        <h1 className="text-gray-700 font-semibold mb-2">Typed Message</h1>
+        <h1 className="text-gray-700 font-semibold mb-8">Typed Message</h1>
         <div className="relative">
           <input
             type="text"
