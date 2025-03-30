@@ -1,11 +1,21 @@
-import { useState } from "react";
+import KeyboardOutput from './components/KeyboardOutput';
+import KeyboardGroups from './components/KeyboardGroups';
+import SentenceSuggestions from './components/SentenceSuggestions';
+import { fetchCommonPhrases } from './utils/api';
+import { capitalize } from './utils/strings';
+import axios from 'axios'; // or use fetch if you prefer
 import "./App.css";
 import useWebGazer from "./hooks/eyetracker";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 
-export default function InteractiveKeyboard() {
-  const [text, setText] = useState("");
-  const [selectedGroup, setSelectedGroup] = useState(null);
+
+const App = () => {
+  const [text, setText] = useState('');
+  const [selectedCareCategory, setSelectedCareCategory] = useState('general');
+  const [commonCareCategoryPhrases, setCommonCareCategoryPhrases] = useState([]);
+  const [highContrast, setHighContrast] = useState(false);
+  const [suggestions, setSuggestions] = useState([]);
+
 
   const dwellTime = 500; //in milliseconds
   const gazeStartTimeRef = useRef(null);
@@ -19,17 +29,48 @@ export default function InteractiveKeyboard() {
     punctuation: "!@#$%^&,.?",
   };
 
-  const handleKeyPress = (key) => {
-    if (key === "SPACE") {
-      setText((prev) => prev + " ");
-    } else if (key === "BACK") {
-      setText((prev) => prev.slice(0, -1));
-    } else {
-      setText((prev) => prev + key);
-    }
-    // Automatically go back to group selection after pressing a key
-    if (key !== "SPACE" && key !== "BACK") setSelectedGroup(null);
-  };
+  useEffect(() => {
+    if (!text) return;
+    const sendTextToAPI = async () => {
+      try {
+        const response = await axios.post(
+          'http://127.0.0.1:8000/autosuggestions/sentences',
+          {
+            care_category: selectedCareCategory,
+            sentence: text,
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+            },
+          }
+        );
+        setSuggestions(response?.data?.data?.suggestions || []); // 👈 Save to state
+      } catch (error) {
+        console.error('API error:', error);
+      }
+    };
+
+    sendTextToAPI();
+    console.warn('suggestions', suggestions);
+  }, [text]);
+
+  function formatCategory(name) {
+    return name.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+  }
+  const careCategories = [
+    'general',
+    'geriatrics',
+    'pediatrics',
+    'intensive_care',
+    'oncology',
+    'palliative_care',
+    'neurology',
+    'rehabilitation',
+    'mental_health',
+    'emergency',
+    'obstetrics',
+  ];
 
   //TODO: create a toggle eye tracking button and a callibration step
   useWebGazer((gaze) => {
@@ -62,89 +103,74 @@ export default function InteractiveKeyboard() {
   }); 
 
   return (
-    <div className="flex flex-col h-screen">
-      {/* Display input text */}
-      <div className="flex-1 bg-gray-100 flex items-center justify-center">
-        <div className="flex flex-col space-y-2 w-4/5">
-          <h1 className="text-gray-700 font-semibold mb-2">Typed Message</h1>
-          <input
-            type="text"
-            value={text}
-            readOnly
-            className="text-black border border-gray-300 rounded-lg p-6 w-full h-24 text-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-            placeholder="Enter text here"
-          />
-        </div>
+    <div className={`flex flex-col h-screen ${highContrast ? 'high-contrast' : ''}`}>
+      <div className="flex justify-end p-2 bg-gray-100">
+        <button
+          onClick={() => setHighContrast((prev) => !prev)}
+          className={`px-4 py-2 rounded ${
+            highContrast ? 'bg-yellow-400 text-white font-bold' : 'bg-gray-800 text-white'
+          }`}
+        >
+          {highContrast ? 'Disable' : 'Enable'} High Contrast
+        </button>
       </div>
 
-      {/* Keyboard section */}
-      <div className="flex flex-row border-4 border-indigo-600 bg-gray-200 h-3/5">
-        {/* Left section - Keyboard (2/3 width) */}
+      <KeyboardOutput text={text} highContrast={highContrast} />
+
+      <div
+        className={`flex flex-row border-4 ${
+          highContrast ? 'border-black bg-white' : 'border-gray-400 bg-gray-200'
+        } h-3/5`}
+      >
         <div className="w-2/3 flex flex-col p-6">
-          <div className="h-4/5 flex flex-col justify-center items-center">
-            {!selectedGroup ? (
-              // Group selection screen
-              <div className="grid grid-cols-2 gap-4 w-full">
-                {Object.keys(keyGroups).map((group) => (
-                  <button
-                    key={group}
-                    onClick={() => setSelectedGroup(group)}
-                    className="!p-5 !text-xl bg-white border border-gray-400 rounded-lg shadow-md hover:bg-gray-300 active:bg-gray-400 w-full"
-                  >
-                    {group
-                      .replace(/([A-Z])/g, " $1")
-                      .trim()
-                      .toUpperCase()}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              // Key selection within a group
-              <div className="flex flex-col w-full">
-                <div className="grid grid-cols-4 gap-6 w-full mb-4">
-                  {[...keyGroups[selectedGroup]].map((key) => (
-                    <button
-                      key={key}
-                      onClick={() => handleKeyPress(key)}
-                      className="p-12 !text-xl bg-white border border-gray-400 rounded-lg shadow-md hover:bg-gray-300 active:bg-gray-400 flex items-center justify-center"
-                    >
-                      {key}
-                    </button>
-                  ))}
-                </div>
-                {/* Back button to return to group selection */}
+          <div className="flex flex-col space-y-2">
+            <label className={`font-semibold ${highContrast ? 'text-black' : 'text-gray-700'}`}>
+              Select Care Category:
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {careCategories.map((category) => (
                 <button
-                  onClick={() => setSelectedGroup(null)}
-                  className="p-8 text-3xl bg-gray-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-full"
+                  key={category}
+                  onClick={() => setSelectedCareCategory(category)}
+                  className={`px-4 py-2 rounded text-sm font-medium focus:outline-none focus:ring-2 ${
+                    selectedCareCategory === category
+                      ? 'bg-blue-600 text-blue-600 font-bold !border-lg !border-blue-600'
+                      : 'bg-gray-100 text-gray-700'
+                  }`}
+                  aria-pressed={selectedCareCategory === category}
                 >
-                  Back
+                  {formatCategory(category)}
                 </button>
-              </div>
-            )}
+              ))}
+            </div>
           </div>
 
-          {/* Space and Backspace Buttons */}
-          <div className="h-1/5 flex justify-center gap-6">
-            <button
-              onClick={() => handleKeyPress("SPACE")}
-              className="p-8 text-2xl bg-gray-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-1/2"
-            >
-              Space
-            </button>
-            <button
-              onClick={() => handleKeyPress("BACK")}
-              className="p-8 text-2xl bg-red-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-red-600 active:bg-red-700 w-1/2"
-            >
-              Backspace
-            </button>
-          </div>
+          <KeyboardGroups
+            text={text}
+            updateText={(newText) => setText(newText)}
+            highContrast={highContrast}
+          />
         </div>
 
-        {/* Right section - Empty (1/3 width) */}
-        <div className="w-1/3">
-          <h1 className="text-black">AI GENERATED PROMPTS WILL GO HERE</h1>
+        <div className="w-1/3 mx-auto space-y-2 border-l-2 border-gray-300 p-4 my-6">
+          <label className={`font-semibold ${highContrast ? 'text-black' : 'text-gray-700'}`}>
+            Sentence suggestions:
+          </label>
+          <div className="flex flex-col p-6">
+            {suggestions.map((entry, index) => (
+              <button
+                className="px-4 py-2 rounded text-sm font-medium focus:outline-none focus:ring-2 my-2"
+                key={index}
+                onClick={() => setText(entry.toUpperCase())}
+              >
+                {entry.toUpperCase()}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default App;

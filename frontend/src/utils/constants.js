@@ -1,0 +1,9 @@
+export const KEY_GROUPS = {
+  QWERTYUIOP: 'QWERTYUIOP',
+  ASDFGHJKL: 'ASDFGHJKL',
+  ZXCVBNM: 'ZXCVBNM',
+  numbers: '1234567890',
+  punctuation: '!@#$%^&,.?',
+};
+
+export const BACKEND_API_URL = import.meta.env.VITE_BACKEND_API_BASE_URL ?? 'http://localhost:8000';

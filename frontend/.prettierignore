@@ -1,0 +1,7 @@
+node_modules
+dist
+build
+*.lock
+coverage
+.env
+.env.local

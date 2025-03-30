@@ -2,16 +2,31 @@ from fastapi import FastAPI
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from utils.autosuggestions import get_common_medical_phrases, get_sentence_suggestions_given_sentence, get_top_k_token_predictions
-from utils.autocorrections import autocorrect_text
+from utils.autocorrections import autocorrect_text, is_text_already_correct
 from models.autosuggestions import SentenceSuggestionGenerationInput, TokenSuggestionGenerationInput
 import uvicorn
 import os
 
+APP_TITLE = 'Medical Text Correction and Suggestion API'
+APP_DESCRIPTION = '''
+This API provides the following functionalities:
+- Autocorrect medical text
+- Generate sentence suggestions based on the input sentence and care category
+- Generate token suggestions based on the input token
+- Get common medical phrases
+'''
+
 # define the FastAPI app instance
-app = FastAPI()
+app = FastAPI(
+    title=APP_TITLE,
+    description=APP_DESCRIPTION,
+)
+
 
 # define the cors configuration for FE communication with the server
-origins_allowed: list[str] = [os.getenv('FRONTEND_APP_URL')]
+
+# Added a rstrip here as the os.getenv might return a string with a trailing slash and broke the CORS
+origins_allowed: list[str] = [os.getenv('FRONTEND_APP_URL').rstrip('/')]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins_allowed,
@@ -38,6 +53,13 @@ def handle_get_autocorrections(text: str):
 
 @app.post('/autosuggestions/sentences')
 def handle_get_sentence_suggestions_with_ai(body: SentenceSuggestionGenerationInput):
+    # if not is_text_already_correct(body.sentence):
+    #     return {
+    #         "success": "error",
+    #         "message": "The sentence is not correct. Please correct it first.",
+    #         "data": None
+    #     }
+
     suggestion_result = get_sentence_suggestions_given_sentence(
         body.sentence, body.care_category)
 
