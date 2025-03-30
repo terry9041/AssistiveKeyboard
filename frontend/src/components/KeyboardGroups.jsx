@@ -1,12 +1,16 @@
 import { KEY_GROUPS } from '../utils/constants';
 import { useState } from 'react';
 
-const KeyboardGroup = ({ group, handleClick }) => {
+const KeyboardGroup = ({ group, handleClick, highContrast }) => {
   return (
     <button
       key={group}
       onClick={handleClick}
-      className="!p-5 !text-xl bg-white border border-gray-400 rounded-lg shadow-md hover:bg-gray-300 active:bg-gray-400 w-full"
+      className={`!p-5 !text-xl rounded-lg shadow-md w-full ${
+        highContrast
+          ? 'bg-white border-2 border-black text hover:bg-yellow-400 active:bg-yellow-500'
+          : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400'
+      }`}
     >
       {group
         .replace(/([A-Z])/g, ' $1')
@@ -16,22 +20,24 @@ const KeyboardGroup = ({ group, handleClick }) => {
   );
 };
 
-const Key = ({ keyCharacter, handleKeyPress }) => {
+const Key = ({ keyCharacter, handleKeyPress, highContrast }) => {
   return (
     <button
       key={keyCharacter}
       onClick={() => handleKeyPress(keyCharacter)}
-      className="p-12 !text-xl bg-white border border-gray-400 rounded-lg 
-          shadow-md hover:bg-gray-300 active:bg-gray-400 
-          transform transition-all duration-100 active:scale-95 
-          focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      className={`p-12 !text-xl rounded-lg shadow-md transform transition-all duration-100 
+        active:scale-95 focus:outline-none ${
+          highContrast
+            ? 'bg-white border-2 border-black text-white hover:bg-yellow-400 active:bg-yellow-500 focus:ring-2 focus:ring-black'
+            : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400 focus:ring-2 focus:ring-blue-500 text-white'
+        }`}
     >
       {keyCharacter}
     </button>
   );
 };
 
-const KeyboardGroups = ({ text, updateText }) => {
+const KeyboardGroups = ({ text, updateText, highContrast }) => {
   const [selectedGroup, setSelectedGroup] = useState(null);
 
   const handleKeyPress = (key) => {
@@ -54,7 +60,7 @@ const KeyboardGroups = ({ text, updateText }) => {
   };
 
   return (
-    <>
+    <div className="flex-1 flex flex-col gap-2 p-4">
       <div className="h-4/5 flex flex-col justify-center items-center">
         {!selectedGroup ? (
           // Group selection screen
@@ -64,6 +70,7 @@ const KeyboardGroups = ({ text, updateText }) => {
                 key={group}
                 group={group}
                 handleClick={() => setSelectedGroup(group)}
+                highContrast={highContrast}
               />
             ))}
           </div>
@@ -72,7 +79,7 @@ const KeyboardGroups = ({ text, updateText }) => {
           <div className="flex flex-col w-full">
             <div className="grid grid-cols-4 gap-6 w-full mb-4">
               {[...KEY_GROUPS[selectedGroup]].map((key) => (
-                <Key key={key} keyCharacter={key} handleKeyPress={handleKeyPress} />
+                <Key key={key} keyCharacter={key} handleKeyPress={handleKeyPress} highContrast={highContrast} />
               ))}
             </div>
             {/* Back button to return to group selection */}
@@ -107,7 +114,7 @@ const KeyboardGroups = ({ text, updateText }) => {
           Clear
         </button>
       </div>
-    </>
+    </div>
   );
 };
 

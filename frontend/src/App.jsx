@@ -10,6 +10,7 @@ const App = () => {
   const [text, setText] = useState('');
   const [selectedCareCategory, setSelectedCareCategory] = useState('general');
   const [commonCareCategoryPhrases, setCommonCareCategoryPhrases] = useState([]);
+  const [highContrast, setHighContrast] = useState(false);
 
   useEffect(() => {
     fetchCommonPhrases().then((data) => {
@@ -20,20 +21,42 @@ const App = () => {
   }, []);
 
   return (
-    <div className="flex flex-col h-screen">
-      {/* Display input text */}
-      <KeyboardOutput text={text} />
+    <div className={`flex flex-col h-screen ${highContrast ? 'high-contrast' : ''}`}>
+      <div className="flex justify-end p-2 bg-gray-100">
+        <button 
+          onClick={() => setHighContrast(prev => !prev)} 
+          className={`px-4 py-2 rounded ${
+            highContrast 
+              ? 'bg-yellow-400 text-white font-bold' 
+              : 'bg-gray-800 text-white'
+          }`}
+        >
+          {highContrast ? 'Disable' : 'Enable'} High Contrast
+        </button>
+      </div>
 
-      {/* Keyboard section */}
-      <div className="flex flex-row border-4 border-indigo-600 bg-gray-200 h-3/5">
-        {/* Left section - Keyboard (2/3 width) */}
+      <KeyboardOutput text={text} highContrast={highContrast} />
+
+      <div className={`flex flex-row border-4 ${
+        highContrast 
+          ? 'border-black bg-white' 
+          : 'border-indigo-600 bg-gray-200'
+      } h-3/5`}>
         <div className="w-2/3 flex flex-col p-6">
           <div className="flex flex-row space-x-2">
-            <label className="mt-0.5 font-semibold text-black">Select Care Category:</label>
+            <label className={`mt-0.5 font-semibold ${
+              highContrast ? 'text-black' : 'text-gray-700'
+            }`}>
+              Select Care Category:
+            </label>
             <select
               value={selectedCareCategory}
               onChange={(e) => setSelectedCareCategory(e.target.value)}
-              className="border px-2 py-1 rounded text-black"
+              className={`border px-2 py-1 rounded ${
+                highContrast 
+                  ? 'border-black bg-white text-black' 
+                  : 'border-gray-300 text-gray-700'
+              }`}
             >
               {Object.keys(commonCareCategoryPhrases).map((category) => (
                 <option key={category} value={category}>
@@ -43,12 +66,15 @@ const App = () => {
             </select>
           </div>
 
-          <KeyboardGroups text={text} updateText={(newText) => setText(newText)} />
+          <KeyboardGroups 
+            text={text} 
+            updateText={(newText) => setText(newText)} 
+            highContrast={highContrast}
+          />
         </div>
 
-        {/* Right section - Empty (1/3 width) */}
         <div className="w-1/3">
-          <SentenceSuggestions text={text} />
+          <SentenceSuggestions text={text} highContrast={highContrast} />
         </div>
       </div>
     </div>
