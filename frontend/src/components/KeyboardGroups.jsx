@@ -21,7 +21,10 @@ const Key = ({ keyCharacter, handleKeyPress }) => {
     <button
       key={keyCharacter}
       onClick={() => handleKeyPress(keyCharacter)}
-      className="p-12 !text-xl bg-white border border-gray-400 rounded-lg shadow-md hover:bg-gray-300 active:bg-gray-400 flex items-center justify-center"
+      className="p-12 !text-xl bg-white border border-gray-400 rounded-lg 
+          shadow-md hover:bg-gray-300 active:bg-gray-400 
+          transform transition-all duration-100 active:scale-95 
+          focus:ring-2 focus:ring-blue-500 focus:outline-none"
     >
       {keyCharacter}
     </button>
