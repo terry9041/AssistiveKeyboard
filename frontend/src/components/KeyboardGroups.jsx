@@ -8,8 +8,8 @@ const KeyboardGroup = ({ group, handleClick, highContrast }) => {
       onClick={handleClick}
       className={`!p-5 !text-xl rounded-lg shadow-md w-full ${
         highContrast
-          ? 'bg-white border-2 border-black text hover:bg-yellow-400 active:bg-yellow-500'
-          : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400'
+          ? 'bg-white border-2 border-black text-black hover:bg-yellow-400 active:bg-yellow-500'
+          : 'bg-white border border-gray-400 text-black hover:bg-gray-300 active:bg-gray-400'
       }`}
     >
       {group
@@ -28,8 +28,8 @@ const Key = ({ keyCharacter, handleKeyPress, highContrast }) => {
       className={`p-12 !text-xl rounded-lg shadow-md transform transition-all duration-100 
         active:scale-95 focus:outline-none ${
           highContrast
-            ? 'bg-white border-2 border-black text-white hover:bg-yellow-400 active:bg-yellow-500 focus:ring-2 focus:ring-black'
-            : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400 focus:ring-2 focus:ring-blue-500 text-white'
+            ? 'bg-white border-2 border-black text-black hover:bg-yellow-400 active:bg-yellow-500 focus:ring-2 focus:ring-black'
+            : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400 focus:ring-2 focus:ring-blue-500 text-black'
         }`}
     >
       {keyCharacter}
@@ -79,7 +79,12 @@ const KeyboardGroups = ({ text, updateText, highContrast }) => {
           <div className="flex flex-col w-full">
             <div className="grid grid-cols-4 gap-6 w-full mb-4">
               {[...KEY_GROUPS[selectedGroup]].map((key) => (
-                <Key key={key} keyCharacter={key} handleKeyPress={handleKeyPress} highContrast={highContrast} />
+                <Key
+                  key={key}
+                  keyCharacter={key}
+                  handleKeyPress={handleKeyPress}
+                  highContrast={highContrast}
+                />
               ))}
             </div>
             {/* Back button to return to group selection */}
@@ -94,7 +99,7 @@ const KeyboardGroups = ({ text, updateText, highContrast }) => {
       </div>
 
       {/* Space and Backspace Buttons */}
-      <div className="h-1/5 flex justify-center gap-6">
+      <div className="h-1/5 flex justify-center gap-6 mt-2">
         <button
           onClick={() => handleKeyPress('SPACE')}
           className="p-8 text-2xl bg-gray-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-1/2"

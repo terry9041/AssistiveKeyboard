@@ -9,7 +9,7 @@ medical_categories = tuple(medical_phrases.keys())
 
 
 class SentenceSuggestionGenerationInput(BaseModel):
-    care_category: Literal[*medical_categories]
+    care_category: str
     sentence: str
 
 

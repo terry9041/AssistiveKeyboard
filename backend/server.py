@@ -22,8 +22,11 @@ app = FastAPI(
     description=APP_DESCRIPTION,
 )
 
+
 # define the cors configuration for FE communication with the server
-origins_allowed: list[str] = [os.getenv('FRONTEND_APP_URL')]
+
+# Added a rstrip here as the os.getenv might return a string with a trailing slash and broke the CORS
+origins_allowed: list[str] = [os.getenv('FRONTEND_APP_URL').rstrip('/')]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins_allowed,
@@ -50,12 +53,12 @@ def handle_get_autocorrections(text: str):
 
 @app.post('/autosuggestions/sentences')
 def handle_get_sentence_suggestions_with_ai(body: SentenceSuggestionGenerationInput):
-    if not is_text_already_correct(body.sentence):
-        return {
-            "success": "error",
-            "message": "The sentence is not correct. Please correct it first.",
-            "data": None
-        }
+    # if not is_text_already_correct(body.sentence):
+    #     return {
+    #         "success": "error",
+    #         "message": "The sentence is not correct. Please correct it first.",
+    #         "data": None
+    #     }
 
     suggestion_result = get_sentence_suggestions_given_sentence(
         body.sentence, body.care_category)
