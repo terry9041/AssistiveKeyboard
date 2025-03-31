@@ -2,18 +2,15 @@ from fastapi import FastAPI, Request, Response
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from utils.autosuggestions import get_sentence_suggestions_given_sentence, get_top_k_token_predictions
-from utils.autocorrections import autocorrect_text, is_text_already_correct
 from models.autosuggestions import SentenceSuggestionGenerationInput, TokenSuggestionGenerationInput
 import uvicorn
 import os
 
-APP_TITLE = 'Medical Text Correction and Suggestion API'
+APP_TITLE = 'Medical Token and Sentence Suggestions API'
 APP_DESCRIPTION = '''
 This API provides the following functionalities:
-- Autocorrect medical text
 - Generate sentence suggestions based on the input sentence and care category
 - Generate token suggestions based on the input token
-- Get common medical phrases
 '''
 
 # define the FastAPI app instance

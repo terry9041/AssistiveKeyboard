@@ -4,7 +4,6 @@ import rapidfuzz
 from google import genai
 from dotenv import load_dotenv
 from utils.strings import parse_markdown_json_block
-from nltk.corpus import words as nltk_words
 
 load_dotenv()
 
