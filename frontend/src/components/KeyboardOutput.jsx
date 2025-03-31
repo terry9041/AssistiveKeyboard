@@ -17,6 +17,7 @@ const KeyboardOutput = ({ text }) => {
         <h1 className="text-gray-700 font-semibold mb-8">Typed Message</h1>
         <div className="relative">
           <input
+            id="patient-message-output"
             type="text"
             value={text}
             readOnly

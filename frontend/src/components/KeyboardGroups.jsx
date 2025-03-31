@@ -110,19 +110,19 @@ const KeyboardGroups = ({ tokenSuggestions, text, updateText, highContrast }) =>
           onClick={() => handleKeyPress('SPACE')}
           className="p-8 text-2xl bg-gray-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 w-1/2"
         >
-          Space
+          SPACE
         </button>
         <button
           onClick={() => handleKeyPress('BACK')}
           className="p-8 text-2xl bg-red-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-red-600 active:bg-red-700 w-1/2"
         >
-          Backspace
+          BACKSPACE
         </button>
         <button
           onClick={() => updateText('')}
           className="p-8 text-2xl bg-red-500 text-gray border border-gray-400 rounded-lg shadow-md hover:bg-red-600 active:bg-red-700 w-1/2"
         >
-          Clear
+          CLEAR
         </button>
       </div>
     </div>
