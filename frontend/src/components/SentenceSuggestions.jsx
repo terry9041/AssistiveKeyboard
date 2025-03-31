@@ -1,7 +1,7 @@
 const SentenceSuggestions = ({ sentenceSuggestions, highContrast, updateText }) => {
   return (
     <div className="w-1/3 mx-auto space-y-2 border-l-2 border-gray-300 p-4 my-6">
-      <label className={`font-semibold ${highContrast ? 'text-black' : 'text-gray-700'}`}>
+      <label className={`font-semibold   ${highContrast ? 'text-white dark:text-white' : 'text-gray-700'}`}>
         Sentence suggestions:
       </label>
       <div className="flex flex-col p-6">

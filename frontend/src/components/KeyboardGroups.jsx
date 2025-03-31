@@ -9,8 +9,8 @@ const KeyboardGroup = ({ group, handleClick, highContrast }) => {
       onClick={handleClick}
       className={`!p-5 !text-xl rounded-lg shadow-md w-full ${
         highContrast
-          ? 'bg-white border-2 border-black text-black dark:text-white hover:bg-yellow-400 active:bg-yellow-500'
-          : 'bg-white border border-gray-400 text-black dark:text-white hover:bg-gray-300 active:bg-gray-400'
+          ? 'bg-white border-2 border-black text-black dark:text-black hover:bg-yellow-400 active:bg-yellow-500'
+          : 'bg-white border border-gray-400 text-black dark:text-black hover:bg-gray-300 active:bg-gray-400'
       }`}
     >
       {group
@@ -29,8 +29,8 @@ const Key = ({ keyCharacter, handleKeyPress, highContrast }) => {
       className={`p-12 !text-xl rounded-lg shadow-md transform transition-all duration-100 
         active:scale-95 focus:outline-none ${
           highContrast
-            ? 'bg-white border-2 border-black text-black dark:text-white hover:bg-yellow-400 active:bg-yellow-500 focus:ring-2 focus:ring-black'
-            : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400 focus:ring-2 focus:ring-blue-500 text-black dark:text-white'
+            ? 'bg-white border-2 border-black text-black dark:text-black hover:bg-yellow-400 active:bg-yellow-500 focus:ring-2 focus:ring-black'
+            : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400 focus:ring-2 focus:ring-blue-500 text-black dark:text-black'
         }`}
     >
       {keyCharacter}
