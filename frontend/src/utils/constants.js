@@ -6,4 +6,18 @@ export const KEY_GROUPS = {
   punctuation: '!@#$%^&,.?',
 };
 
+export const CARE_CATEGORIES = [
+  'general',
+  'geriatrics',
+  'pediatrics',
+  'intensive_care',
+  'oncology',
+  'palliative_care',
+  'neurology',
+  'rehabilitation',
+  'mental_health',
+  'emergency',
+  'obstetrics',
+];
+
 export const BACKEND_API_URL = import.meta.env.VITE_BACKEND_API_BASE_URL ?? 'http://localhost:8000';

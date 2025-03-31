@@ -48,5 +48,4 @@
   transition: outline 0.1s ease-in-out;
 }
 
-@import "tailwindcss";
-
+@import 'tailwindcss';

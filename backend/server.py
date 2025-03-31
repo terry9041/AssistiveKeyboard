@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from utils.autosuggestions import get_sentence_suggestions_given_sentence, get_top_k_token_predictions
@@ -35,20 +35,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Middleware to add cache headers to the response
+
+
+@app.middleware("http")
+async def add_cache_headers(request: Request, call_next):
+    response: Response = await call_next(request)
+    response.headers["Cache-Control"] = "public, max-age=600"
+    return response
+
 # register API routes
-
-
-@app.get('/autocorrections')
-def handle_get_autocorrections(text: str):
-    autocorrected_text = autocorrect_text(text)
-
-    return {
-        "success": "ok",
-        "data": {
-            "original_text": text,
-            "autocorrected_text": autocorrected_text
-        }
-    }
 
 
 @app.post('/autosuggestions/sentences')

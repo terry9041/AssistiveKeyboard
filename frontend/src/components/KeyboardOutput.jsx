@@ -1,9 +1,11 @@
+import toast from 'react-hot-toast';
 import CopyIcon from '../assets/copy.svg';
 
 const KeyboardOutput = ({ text }) => {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(text);
+      toast.success('Text copied to clipboard!');
     } catch (err) {
       console.error('Failed to copy text with the following error:', err);
     }

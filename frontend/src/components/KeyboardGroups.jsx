@@ -1,5 +1,6 @@
 import { KEY_GROUPS } from '../utils/constants';
 import { useState } from 'react';
+import TokenSuggestions from './TokenSuggestions';
 
 const KeyboardGroup = ({ group, handleClick, highContrast }) => {
   return (
@@ -8,8 +9,8 @@ const KeyboardGroup = ({ group, handleClick, highContrast }) => {
       onClick={handleClick}
       className={`!p-5 !text-xl rounded-lg shadow-md w-full ${
         highContrast
-          ? 'bg-white border-2 border-black text-black hover:bg-yellow-400 active:bg-yellow-500'
-          : 'bg-white border border-gray-400 text-black hover:bg-gray-300 active:bg-gray-400'
+          ? 'bg-white border-2 border-black text-black dark:text-white hover:bg-yellow-400 active:bg-yellow-500'
+          : 'bg-white border border-gray-400 text-black dark:text-white hover:bg-gray-300 active:bg-gray-400'
       }`}
     >
       {group
@@ -28,8 +29,8 @@ const Key = ({ keyCharacter, handleKeyPress, highContrast }) => {
       className={`p-12 !text-xl rounded-lg shadow-md transform transition-all duration-100 
         active:scale-95 focus:outline-none ${
           highContrast
-            ? 'bg-white border-2 border-black text-black hover:bg-yellow-400 active:bg-yellow-500 focus:ring-2 focus:ring-black'
-            : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400 focus:ring-2 focus:ring-blue-500 text-black'
+            ? 'bg-white border-2 border-black text-black dark:text-white hover:bg-yellow-400 active:bg-yellow-500 focus:ring-2 focus:ring-black'
+            : 'bg-white border border-gray-400 hover:bg-gray-300 active:bg-gray-400 focus:ring-2 focus:ring-blue-500 text-black dark:text-white'
         }`}
     >
       {keyCharacter}
@@ -37,7 +38,7 @@ const Key = ({ keyCharacter, handleKeyPress, highContrast }) => {
   );
 };
 
-const KeyboardGroups = ({ text, updateText, highContrast }) => {
+const KeyboardGroups = ({ tokenSuggestions, text, updateText, highContrast }) => {
   const [selectedGroup, setSelectedGroup] = useState(null);
 
   const handleKeyPress = (key) => {
@@ -77,6 +78,11 @@ const KeyboardGroups = ({ text, updateText, highContrast }) => {
         ) : (
           // Key selection within a group
           <div className="flex flex-col w-full">
+            <TokenSuggestions
+              text={text}
+              tokenSuggestions={tokenSuggestions}
+              updateText={updateText}
+            />
             <div className="grid grid-cols-4 gap-6 w-full mb-4">
               {[...KEY_GROUPS[selectedGroup]].map((key) => (
                 <Key
