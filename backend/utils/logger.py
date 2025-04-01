@@ -7,5 +7,4 @@ Sources:
 
 import logging
 
-logger = logging.getLogger(__name__)
-logger.setLevel(logging.ERROR)
+logger = logging.getLogger("uvicorn")  # bind to uvicorn process for FastAPI

@@ -12,6 +12,7 @@ import SpeechToText from './components/SpeechToText';
 
 const App = () => {
   const [text, setText] = useState('');
+  const [medicalTokens, setMedicalTokens] = useState([]); 
   const [selectedCareCategory, setSelectedCareCategory] = useState('general');
   const [highContrast, setHighContrast] = useState(false);
   const [sentenceSuggestions, setSentenceSuggestions] = useState([]);
@@ -26,6 +27,7 @@ const App = () => {
     if (text.length === 0) {
       setSentenceSuggestions([]);
       setTokenSuggestions([]);
+      setMedicalTokens([]);
       return;
     }
 
@@ -96,10 +98,10 @@ const App = () => {
         >
           {highContrast ? 'Disable' : 'Enable'} High Contrast
         </button>
-        <SpeechToText updateText={(newText) => setText(newText)} highContrast={highContrast} />
+        <SpeechToText updateText={(newText) => setText(newText)} updateMedicalTokens={newMedicalTokens => setMedicalTokens(newMedicalTokens)} />
       </div>
 
-      <KeyboardOutput text={text} highContrast={highContrast} />
+      <KeyboardOutput text={text} highContrast={highContrast} medicalTokens={medicalTokens} />
 
       <div
         className={`flex flex-row border-4 ${

@@ -1,3 +1,13 @@
+/*
+This file contains helper functions for sending HTTP requests to the backend server of our project.
+
+Sources:
+- https://axios-http.com/docs/intro -> the library we use for sending HTTP requests, as a better abstraction of the fetch API
+- https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch -> the fetch API documentation from MDN
+- https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream -> the ReadableStream API documentation from MDN
+- https://medium.com/@david.richards.tech/sse-server-sent-events-using-a-post-request-without-eventsource-1c0bd6f14425 -> medium article for capturing streams of response data
+*/
+
 import { BACKEND_API_URL } from './constants';
 import axios from 'axios';
 
@@ -15,7 +25,7 @@ export const fetchAudioTranscriptionFromWhisper = async (combinedAudioBlob) => {
       method: 'POST',
       body: combinedAudioBlob,
       headers: {
-        'Content-Type': 'text/event-stream',
+        'Content-Type': combinedAudioBlob.type,
       },
     });
 
@@ -23,28 +33,52 @@ export const fetchAudioTranscriptionFromWhisper = async (combinedAudioBlob) => {
       throw new Error(`Bad response: ${response.status}`);
     }
 
-    // reference for parsing response like this: https://medium.com/@david.richards.tech/sse-server-sent-events-using-a-post-request-without-eventsource-1c0bd6f14425
     const transcriptionTokens = [];
+    const possibleMedicalTokens = new Set();
     const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-
     const patientOutputInput = document.getElementById('patient-message-output');
 
     while (true) {
-      const { done, value } = await reader.read();
+      const { done, value: currentTranscriptionChunk } = await reader.read();
       if (done) break;
 
-      const cleanedValue = value.trim().toUpperCase().slice(5).replaceAll('\n', '');
-      patientOutputInput.value = cleanedValue;
+      try {
+        const { text, medical_tokens } = JSON.parse(currentTranscriptionChunk);
 
-      transcriptionTokens.push(cleanedValue);
+        const cleanedText = text.trim().toUpperCase().replaceAll('\n', '');
+        if (patientOutputInput) {
+          patientOutputInput.value = cleanedText;
+        }
+
+        transcriptionTokens.push(cleanedText);
+        medical_tokens.forEach((token) => possibleMedicalTokens.add(token.toUpperCase()));
+      } catch (error) {
+        console.error('Error parsing transcription chunk:', error);
+      }
     }
 
-    return transcriptionTokens.join('');
+    return {
+      text: transcriptionTokens.join(' '),
+      medicalTokens: [...possibleMedicalTokens],
+    }
   } catch (err) {
     console.error('API error:', err);
-    return '';
+    return {
+      text: '',
+      medicalTokens: [],
+    }
   }
 };
+
+export const fetchMedicalTokens = async (text) => {
+  try {
+    const response = await backendApi.post('autosuggestions/medical', { text });
+    return response?.data?.data?.medical_tokens || [];
+  } catch (err) {
+    console.error('API error:', err);
+    return [];
+  }
+}
 
 export const fetchSentenceSuggestions = async (sentence, careCategory) => {
   try {
