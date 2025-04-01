@@ -73,9 +73,19 @@ button:focus-visible {
 }
 
 #webgazerVideoContainer {
+  width: 250px !important;
+  height: 170px !important;
   position: fixed !important;
-  bottom: 0px !important;
-  right: 0px !important;
-  top: auto !important;
-  left: auto !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+
+#webgazerVideoFeed,
+#webgazerFaceOverlay {
+  width: 250px !important;
+  height: 170px !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
 }

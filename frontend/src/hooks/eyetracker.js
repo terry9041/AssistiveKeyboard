@@ -8,9 +8,10 @@ export default function useWebGazer(onGaze, isTracking) {
       return;
     }
 
-    window.webgazer.clearData();
-    localStorage.removeItem('webgazerGlobalData');
-    localStorage.removeItem('webgazerGlobalRegressionData');
+    // window.webgazer.clearData();
+    // localStorage.removeItem('webgazerGlobalData');
+    // localStorage.removeItem('webgazerGlobalRegressionData');
+    
     // Begin tracking
     window.webgazer
       .setGazeListener((data) => {
