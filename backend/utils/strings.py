@@ -1,3 +1,8 @@
+'''
+This module contains helper functions for parsing the Gemini LLM API responses into a list of strings
+It simply uses the standard JSON library in Python STL to strip characters in a markdown block that LLMs are instructed to return
+'''
+
 import json
 
 
