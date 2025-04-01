@@ -1,4 +1,12 @@
-from fastapi import FastAPI, Request, Response, WebSocket, HTTPException
+'''
+This file contains the FastAPI web server that our assistive keyboard frontend UI in React calls.
+The /docs route is auto-generated with an OpenAPI specification based on the Pythonic models defined in your codebase
+
+Sources:
+- https://fastapi.tiangolo.com/ -> official docs page for FastAPI (defining endpoints, streaming HTTP responses, etc)
+'''
+
+from fastapi import FastAPI, Request, Response, HTTPException
 from fastapi.responses import StreamingResponse
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,11 +16,12 @@ from models.autosuggestions import SentenceSuggestionGenerationInput, TokenSugge
 import uvicorn
 import os
 
-APP_TITLE = 'Medical Text Correction and Suggestion API'
+APP_TITLE = 'Medical Token/Sentence Suggestion and Transcription API'
 APP_DESCRIPTION = '''
 This API provides the following functionalities:
 - Generate sentence suggestions based on the input sentence and care category
 - Generate token suggestions based on the input token
+- Transcribe audio file by streaming chunks of text back to a client
 '''
 
 # define the FastAPI app instance
@@ -107,11 +116,11 @@ def handle_health_check():
 def main():
     load_dotenv()
 
-    server_port = os.environ.get('PORT', 8000)
+    server_port = int(os.environ.get('PORT', 8000))
     server_mode = os.environ.get('MODE', 'dev')
 
     uvicorn.run("server:app", host="127.0.0.1",
-                port=8000, reload=server_mode == 'dev')
+                port=server_port, reload=server_mode == 'dev')
 
 
 if __name__ == "__main__":
