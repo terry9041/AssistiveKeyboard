@@ -20,4 +20,6 @@ export const CARE_CATEGORIES = [
   'obstetrics',
 ];
 
+export const MAXIMUM_TOKEN_SUGGESTIONS = 5;
+
 export const BACKEND_API_URL = import.meta.env.VITE_BACKEND_API_BASE_URL ?? 'http://localhost:8000';
