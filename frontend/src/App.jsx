@@ -89,7 +89,9 @@ const App = () => {
         <button
           onClick={() => setHighContrast((prev) => !prev)}
           className={`px-4 py-2 rounded ${
-            highContrast ? 'bg-yellow-400 text-white font-bold' : 'bg-gray-800 text-white'
+            highContrast
+              ? 'bg-yellow-400 text-black font-bold !dark:bg-white'
+              : 'bg-gray-800 text-black !dark:bg-white'
           }`}
         >
           {highContrast ? 'Disable' : 'Enable'} High Contrast
@@ -101,12 +103,14 @@ const App = () => {
 
       <div
         className={`flex flex-row border-4 ${
-          highContrast ? 'border-black bg-white' : 'border-gray-400 bg-gray-200'
+          highContrast ? 'border-black bg-black dark:bg-black' : 'border-gray-400 bg-gray-200'
         } h-3/5`}
       >
         <div className="w-2/3 flex flex-col p-6">
           <div className="flex flex-col space-y-2">
-            <label className={`font-semibold ${highContrast ? 'text-black' : 'text-gray-700'}`}>
+            <label
+              className={`font-semibold ${highContrast ? '  text-white dark:text-white' : 'text-gray-700'}`}
+            >
               Select Care Category:
             </label>
             <div className="flex flex-wrap gap-2">

@@ -11,7 +11,6 @@ Sources:
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchAudioTranscriptionFromWhisper } from '../utils/api';
 
-
 // define speech recognition language settings
 const language = 'en-US';
 const isContiniousStream = false;
@@ -39,7 +38,9 @@ const SpeechToText = ({ highContrast, updateText }) => {
       mediaRecorder.onstop = () => {
         if (audioChunks.current.length > 0) {
           // combine all audio chunks into a single blob and send to whisper endpoint
-          const combinedAudioBlob = new Blob(audioChunks.current, { type: audioChunks.current[0].type });
+          const combinedAudioBlob = new Blob(audioChunks.current, {
+            type: audioChunks.current[0].type,
+          });
 
           fetchAudioTranscriptionFromWhisper(combinedAudioBlob).then((transcriptionResult) => {
             if (transcriptionResult.length > 0) {
@@ -135,12 +136,7 @@ const SpeechToText = ({ highContrast, updateText }) => {
   }
 
   return (
-    <button
-      onClick={toggleRecording}
-      className={`px-4 py-2 rounded ${
-        highContrast ? 'bg-yellow-400 text-white font-bold' : 'bg-gray-800 text-white'
-      }`}
-    >
+    <button onClick={toggleRecording} className={`bg-white text-black px-4 py-2 rounded `}>
       {isRecording ? 'Stop Recording' : 'Start Recording'}
     </button>
   );

@@ -19,7 +19,6 @@ export const fetchAudioTranscriptionFromWhisper = async (combinedAudioBlob) => {
       },
     });
 
-
     if (!response.ok || !response.body) {
       throw new Error(`Bad response: ${response.status}`);
     }
@@ -27,19 +26,19 @@ export const fetchAudioTranscriptionFromWhisper = async (combinedAudioBlob) => {
     // reference for parsing response like this: https://medium.com/@david.richards.tech/sse-server-sent-events-using-a-post-request-without-eventsource-1c0bd6f14425
     const transcriptionTokens = [];
     const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-    
+
     const patientOutputInput = document.getElementById('patient-message-output');
 
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
 
-      const cleanedValue = value.trim().toUpperCase().slice(5, ).replaceAll("\n", "");
+      const cleanedValue = value.trim().toUpperCase().slice(5).replaceAll('\n', '');
       patientOutputInput.value = cleanedValue;
 
       transcriptionTokens.push(cleanedValue);
     }
-    
+
     return transcriptionTokens.join('');
   } catch (err) {
     console.error('API error:', err);
