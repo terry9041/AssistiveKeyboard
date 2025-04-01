@@ -80,9 +80,7 @@ const SpeechToText = ({ highContrast, updateText }) => {
   return (
     <button
       onClick={toggleRecording}
-      className={`px-4 py-2 rounded ${
-        highContrast ? 'bg-yellow-400 text-white font-bold' : 'bg-gray-800 text-white'
-      }`}
+      className={`bg-white text-black px-4 py-2 rounded `}
     >
       {isRecording ? 'Stop Recording' : 'Start Recording'}
     </button>
