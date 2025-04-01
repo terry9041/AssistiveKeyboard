@@ -1,10 +1,16 @@
 # sourced from: https://gist.github.com/KernelA/04b4d7691f28e264f72e76cfd724d448
 
+# Sound files
+*.mp3
+*.wav
+*.ogg
+*.webm
+
 # Git
 .git
 .gitignore
 .gitattributes
-
+.gitkeep
 
 # CI
 .codeclimate.yml
