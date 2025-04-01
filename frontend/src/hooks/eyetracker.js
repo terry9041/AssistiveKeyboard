@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 
-export default function useWebGazer(onGaze) {
+export default function useWebGazer(onGaze, isTracking) {
   useEffect(() => {
     // Wait until WebGazer is available
-    if (!window.webgazer) {
+    if (!window.webgazer || !isTracking) {
       console.warn('WebGazer not loaded.');
       return;
     }
@@ -38,5 +38,5 @@ export default function useWebGazer(onGaze) {
         console.warn('WebGazer cleanup failed:', err);
       }
     };
-  }, [onGaze]);
+  }, [onGaze, isTracking]);
 }

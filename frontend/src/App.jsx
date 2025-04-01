@@ -9,6 +9,7 @@ import { CARE_CATEGORIES } from './utils/constants';
 import { fetchSentenceSuggestions, fetchTokenSuggestions } from './utils/api';
 import { Toaster } from 'react-hot-toast';
 import SpeechToText from './components/SpeechToText';
+import ToggleWebGazer from './components/ToggleWebGazer'
 
 const App = () => {
   const [text, setText] = useState('');
@@ -47,7 +48,7 @@ const App = () => {
   }, [selectedCareCategory, text]);
 
   //TODO: create a toggle eye tracking button and a callibration step
-  useWebGazer((gaze) => {
+  const handleGaze = (gaze) => {
     const buttons = document.querySelectorAll('button');
 
     for (const btn of buttons) {
@@ -73,12 +74,13 @@ const App = () => {
     }
     currentTargetRef.current = null;
     gazeStartTimeRef.current = null;
-  });
+  };
 
   return (
     <div className={`flex flex-col h-screen ${highContrast ? 'high-contrast' : ''}`}>
       <Toaster />
       <div className="flex space-x-2 justify-end p-2 bg-gray-100">
+        <ToggleWebGazer onGaze={handleGaze}/>
         <button
           onClick={() => setHighContrast((prev) => !prev)}
           className={`px-4 py-2 rounded ${
