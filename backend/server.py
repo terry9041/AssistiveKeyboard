@@ -1,8 +1,9 @@
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request, Response, WebSocket, HTTPException
+from fastapi.responses import StreamingResponse
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from utils.autosuggestions import get_sentence_suggestions_given_sentence, get_top_k_token_predictions
-from utils.autocorrections import autocorrect_text, is_text_already_correct
+from utils.transcription import transcribe_audio_through_whisper_cpp, write_audio_to_file
 from models.autosuggestions import SentenceSuggestionGenerationInput, TokenSuggestionGenerationInput
 import uvicorn
 import os
@@ -10,10 +11,8 @@ import os
 APP_TITLE = 'Medical Text Correction and Suggestion API'
 APP_DESCRIPTION = '''
 This API provides the following functionalities:
-- Autocorrect medical text
 - Generate sentence suggestions based on the input sentence and care category
 - Generate token suggestions based on the input token
-- Get common medical phrases
 '''
 
 # define the FastAPI app instance
@@ -41,7 +40,9 @@ app.add_middleware(
 @app.middleware("http")
 async def add_cache_headers(request: Request, call_next):
     response: Response = await call_next(request)
-    response.headers["Cache-Control"] = "public, max-age=600"
+
+    if "/autosuggestions" in request.url.path:
+        response.headers["Cache-Control"] = "public, max-age=600"
     return response
 
 # register API routes
@@ -72,6 +73,34 @@ def handle_get_token_suggestions(body: TokenSuggestionGenerationInput):
             "original_token": body.current_token,
             "suggestions": token_suggestions
         }
+    }
+
+
+@app.post('/transcribe')
+async def handle_transcribe_audio(request: Request):
+    audio_bytes = await request.body()
+    file_id, total_audio_chunks = write_audio_to_file(
+        raw_audio_bytes=audio_bytes)
+
+    if file_id == '' or total_audio_chunks == 0:
+        raise HTTPException(
+            status_code=500, detail="Failed to process the audio file")
+
+    return StreamingResponse(
+        transcribe_audio_through_whisper_cpp(file_id, total_audio_chunks),
+        media_type="text/plain",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        }
+    )
+
+
+@app.get('/health-check')
+def handle_health_check():
+    return {
+        "success": "ok",
+        "message": "Server is up and running"
     }
 
 
