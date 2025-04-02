@@ -27,25 +27,25 @@ This project aims to create an assistive keyboard to help patients with communic
 
 ## Deployment
 
-The project is deployed and can be accessed at the following link:
-[Deployment Link](#)
-
+The project is deployed and can be accessed at the following links:
+- [Frontend User Interface](https://keyboard.neetbyte.fun)
+- [Backend API Docs](https://keyboardapi.neetbyte.fun/docs)
+ 
 ## Tech Stack
 
 The project is built using the following technologies:
-- **Frontend**: ReactJS, TailwindCSS, Vite
-- **Backend**: FastAPI
-- **Machine Learning**: Whisper model from HuggingFace
-- **Gaze Tracking**: WebGazer
-- **Other**: Dockerfile for containerization
-- **API**: Gemini 2.5 Pro
+- **Frontend**: JavaScript, ReactJS, TailwindCSS, Vite
+- **Backend**: Python, FastAPI, 
+- **Machine Learning**: Whisper CPP model from HuggingFace and WebGazer.js
+- **Third-party API**: Gemini 2.5 Pro
+- **Other**: Docker for containerization of application components
 
 ## Setup Instructions
 
 ### Prerequisites
 
-- Docker and Docker Compose installed
-- Gemini API key
+- Option 1: Docker and Docker Compose installed
+- Option 2: Have Node, NPM, Python 3.11+, Pip, FFMPEG installed
 
 ### Steps
 
@@ -55,13 +55,32 @@ The project is built using the following technologies:
     cd 2025_1_project_18
     ```
 
-2. Create a `.env` file at the root level and add your Gemini API key:
+2. Create two `.env` files in `/frontend` and `/backend` folders, relative to the root and follow the `template.env` key=value pairs:
+    ```bash
+    cd frontend
+    touch .env
+    cd ../backend
+    touch .env
+    ```
+
     ```env
-    GEMINI_API_KEY=your_gemini_api_key_here
+    # backend values:
+    GOOGLE_GENAI_API_KEY=your-gemini-api-key
+    MODE=dev/production
+    PORT=integer-port-value-free-on-machine
+    FRONTEND_APP_URL=url-with-http-protocol
+    WHISPER_MAXIMUM_THREADS_USAGE=integer-for-thread-usage
+    WHISPER_MODEL_NAME=file-name-pretrained-weights-folder
+    ```
+    
+    ```env
+    # frontend values
+    VITE_BACKEND_API_BASE_URL=url-with-http-protocol
     ```
 
 3. Run the setup script:
     ```bash
+    chmod +x
     ./setup.sh
     ```
 
@@ -80,7 +99,10 @@ The project is built using the following technologies:
   - Deactivates the virtual environment.
 
 - **Model Download**:
-  - Downloads the specified Whisper model from HuggingFace and saves it in the `pretrained_weights` directory.
+  - Downloads the specified Whisper model from HuggingFace and saves it in the `backend/pretrained_weights` directory.
+
+- **Note**:
+  - If you don't want to use Docker, you can naviage to the respective directories for each component for the project, and follow the previous commands on each section
 
 ## Usage
 
