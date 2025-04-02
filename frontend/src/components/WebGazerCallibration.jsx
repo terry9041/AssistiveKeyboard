@@ -43,7 +43,7 @@ const WebGazerCallibration = ({ onComplete }) => {
   return (
     <div className="fixed inset-0 flex items-center justify-center">
       <div
-        className="w-10 h-10 rounded-full bg-red-500 cursor-pointer absolute z-50"
+        className="w-10 h-10 rounded-full bg-red-500 cursor-pointer absolute z-70"
         style={{ left: x, top: y, transform: 'translate(-50%, -50%)' }}
         onClick={handleClick}
       />
