@@ -1,38 +1,43 @@
-import { useState, useEffect } from 'react';
+/**
+ * This component toggles eye-tracking and manages instructions for use of eyetracker.
+ *  */ 
+
+import { useState } from 'react';
 import useWebGazer from '../hooks/eyetracker';
 import WebGazerCallibration from './WebGazerCallibration';
 
-const ToggleWebGazer = ({ highContrast, onGaze }) => {
+const ToggleWebGazer = ({ onGaze }) => {
   const [isTracking, setIsTracking] = useState(false);
   const [isCalibrating, setIsCalibrating] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
 
-  useEffect(() => {
-    // const isCallibrated = localStorage.getItem('isCallibrated') !== 'false';
-    // if (isCallibrated && isTracking) {
-    //   setIsCalibrating(true);
-    //   localStorage.setItem('isCallibrated', 'false');
-    // }
-    if (isTracking) {
-        setShowInstructions(true);
-      }
-    else {
-        setShowInstructions(false);
+  // Initialize tracking after confirming the constructions
+  useWebGazer(onGaze, isTracking && !showInstructions);
+
+  // Initial part of tracking flow
+  // Start flow if not in any part of flow, if we are then stop everything
+  const toggleInstructions = () => {
+    if (isTracking || isCalibrating || showInstructions) {
+      setIsCalibrating(false);
+      setShowInstructions(false);
+      setIsTracking(false);
+    } else {
+      setShowInstructions(true);
     }
-  }, [isTracking]);
-
-  useWebGazer(onGaze, isTracking && !isCalibrating && !showInstructions);
-
-  const toggleTracking = () => {
-    setIsTracking((prev) => !prev);
   };
 
+  // Handler for when instructions are confirmed
+  // Starts callibration and tracking
   const handleStartCalibration = () => {
     setShowInstructions(false);
     setIsCalibrating(true);
+    setIsTracking(true);
   };
 
+
+  // Called for after callibration is done
   const handleCalibrationComplete = () => {
+    setIsTracking(true);
     setIsCalibrating(false);
   };
 
@@ -46,6 +51,7 @@ const ToggleWebGazer = ({ highContrast, onGaze }) => {
             <div className="text-gray-700 space-y-2">
                 <p>Please read the following before turning on the camera:</p>
                 <ol className="list-decimal list-inside space-y-1">
+                <li>Make sure you are in a well lit area</li>
                 <li>Red dots will appear on your screen.</li>
                 <li>Please click on each dot while looking directly at it.</li>
                 <li>You need to click on each one <strong>3 times</strong>.</li>
@@ -64,7 +70,7 @@ const ToggleWebGazer = ({ highContrast, onGaze }) => {
       
       {isCalibrating && <WebGazerCallibration onComplete={handleCalibrationComplete} />}
       <button
-        onClick={toggleTracking}
+        onClick={toggleInstructions}
         className={`bg-white text-black px-4 py-2 rounded `}
       >
         {isTracking ? 'Stop Eye Tracking' : 'Start Eye Tracking'}

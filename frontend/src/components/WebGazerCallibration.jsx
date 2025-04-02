@@ -1,5 +1,11 @@
+/**
+ * This component manages the calibration process for the eye tracker.
+ *  */
+
 import { useState } from 'react';
 
+
+//Predefined calibration points that we can change whenver
 const calibrationPoints = [
   { x: '6%', y: '25%' },
   { x: '50%', y: '10%' },
@@ -17,6 +23,8 @@ const WebGazerCallibration = ({ onComplete }) => {
   const [clickCount, setClickCount] = useState(0);
   const maxClicksPerPoint = 3;
 
+  // Handles user click on a calibration dot
+  // moves to next position after 3 succesful clicks
   const handleClick = (e) => {
     const x = e.clientX;
     const y = e.clientY;
@@ -28,7 +36,7 @@ const WebGazerCallibration = ({ onComplete }) => {
     const nextCount = clickCount + 1;
     if (nextCount >= maxClicksPerPoint) {
       if (currentPointIndex + 1 >= calibrationPoints.length) {
-        onComplete(); // Done!
+        onComplete();
       } else {
         setCurrentPointIndex((prev) => prev + 1);
         setClickCount(0);
@@ -38,6 +46,7 @@ const WebGazerCallibration = ({ onComplete }) => {
     }
   };
 
+  // Get the current dot position
   const { x, y } = calibrationPoints[currentPointIndex];
 
   return (

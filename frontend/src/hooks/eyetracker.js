@@ -1,3 +1,12 @@
+/**
+ * This hook integrates WebGazer for eye-tracking. 
+ * It manages starting, stopping, and cleanup of tracking.
+ * 
+ * Sources:
+ * - https://webgazer.cs.brown.edu/
+ * - https://github.com/brownhci/WebGazer
+ *  */ 
+
 import { useEffect } from 'react';
 
 export default function useWebGazer(onGaze, isTracking) {
@@ -7,7 +16,6 @@ export default function useWebGazer(onGaze, isTracking) {
       console.warn('WebGazer not loaded.');
       return;
     }
-
     // window.webgazer.clearData();
     // localStorage.removeItem('webgazerGlobalData');
     // localStorage.removeItem('webgazerGlobalRegressionData');
@@ -28,7 +36,7 @@ export default function useWebGazer(onGaze, isTracking) {
         console.error('WebGazer failed to start:', err);
       });
 
-    // Safe cleanup
+    // Safe cleanup to stop tracking and clear listeners
     return () => {
       try {
         window.webgazer?.clearGazeListener();
