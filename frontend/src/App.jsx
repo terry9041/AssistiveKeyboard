@@ -5,7 +5,7 @@ import { formatCategory, getTokens } from './utils/strings';
 import './App.css';
 import useWebGazer from './hooks/eyetracker';
 import { useRef, useEffect, useState } from 'react';
-import { CARE_CATEGORIES } from './utils/constants';
+import { CARE_CATEGORIES, MAXIMUM_TOKEN_SUGGESTIONS } from './utils/constants';
 import { fetchSentenceSuggestions, fetchTokenSuggestions } from './utils/api';
 import { Toaster } from 'react-hot-toast';
 import SpeechToText from './components/SpeechToText';
@@ -13,9 +13,11 @@ import ToggleWebGazer from './components/ToggleWebGazer'
 
 const App = () => {
   const [text, setText] = useState('');
+  const [medicalTokens, setMedicalTokens] = useState([]); 
   const [selectedCareCategory, setSelectedCareCategory] = useState('general');
   const [highContrast, setHighContrast] = useState(false);
   const [sentenceSuggestions, setSentenceSuggestions] = useState([]);
+  const [sentenceSuggestionsLoading, setSentenceSuggestionsLoading] = useState(false);
   const [tokenSuggestions, setTokenSuggestions] = useState([]);
 
   const dwellTime = 500; //in milliseconds
@@ -26,20 +28,27 @@ const App = () => {
     if (text.length === 0) {
       setSentenceSuggestions([]);
       setTokenSuggestions([]);
+      setMedicalTokens([]);
       return;
     }
 
     const textTokens = getTokens(text);
     const lastToken = textTokens[textTokens.length - 1].trim();
 
-    fetchSentenceSuggestions(text, selectedCareCategory).then((suggestions) => {
-      if (suggestions) {
-        setSentenceSuggestions(suggestions);
-      }
-    });
+    setSentenceSuggestionsLoading(true);
+    fetchSentenceSuggestions(text, selectedCareCategory)
+      .then((suggestions) => {
+        setSentenceSuggestionsLoading(false);
+        if (suggestions) {
+          setSentenceSuggestions(suggestions);
+        }
+      })
+      .catch(() => {
+        setSentenceSuggestionsLoading(false);
+      });
 
     if (lastToken.length > 0) {
-      fetchTokenSuggestions(lastToken, 5).then((suggestions) => {
+      fetchTokenSuggestions(lastToken, MAXIMUM_TOKEN_SUGGESTIONS).then((suggestions) => {
         if (suggestions) {
           setTokenSuggestions(suggestions);
         }
@@ -84,15 +93,17 @@ const App = () => {
         <button
           onClick={() => setHighContrast((prev) => !prev)}
           className={`px-4 py-2 rounded ${
-            highContrast ? 'bg-yellow-400 text-black font-bold !dark:bg-white' : 'bg-gray-800 text-black !dark:bg-white'
+            highContrast
+              ? 'bg-yellow-400 text-black font-bold !dark:bg-white'
+              : 'bg-gray-800 text-black !dark:bg-white'
           }`}
         >
           {highContrast ? 'Disable' : 'Enable'} High Contrast
         </button>
-        <SpeechToText updateText={(newText) => setText(newText)} highContrast={highContrast} />
+        <SpeechToText updateText={(newText) => setText(newText)} updateMedicalTokens={newMedicalTokens => setMedicalTokens(newMedicalTokens)} />
       </div>
 
-      <KeyboardOutput text={text} highContrast={highContrast} />
+      <KeyboardOutput text={text} highContrast={highContrast} medicalTokens={medicalTokens} />
 
       <div
         className={`flex flex-row border-4 ${
@@ -101,7 +112,9 @@ const App = () => {
       >
         <div className="w-2/3 flex flex-col p-6">
           <div className="flex flex-col space-y-2">
-            <label className={`font-semibold ${highContrast ? '  text-white dark:text-white' : 'text-gray-700'}`}>
+            <label
+              className={`font-semibold ${highContrast ? '  text-white dark:text-white' : 'text-gray-700'}`}
+            >
               Select Care Category:
             </label>
             <div className="flex flex-wrap gap-2">
@@ -134,6 +147,7 @@ const App = () => {
           highContrast={highContrast}
           sentenceSuggestions={sentenceSuggestions}
           updateText={(newText) => setText(newText)}
+          loading={sentenceSuggestionsLoading}
         />
       </div>
     </div>

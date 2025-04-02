@@ -2,6 +2,10 @@ from pydantic import BaseModel, Field
 from typing import Literal
 
 
+class MedicalTokenSuggestions(BaseModel):
+    text: str
+
+
 class SentenceSuggestionGenerationInput(BaseModel):
     care_category: str
     sentence: str

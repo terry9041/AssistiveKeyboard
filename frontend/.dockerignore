@@ -1,0 +1,6 @@
+# sourced from: https://github.com/BretFisher/node-docker-good-defaults/blob/main/.dockerignore
+
+.git
+*Dockerfile*
+*docker-compose*
+node_modules

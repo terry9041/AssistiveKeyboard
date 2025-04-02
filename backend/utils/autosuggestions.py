@@ -1,3 +1,13 @@
+'''
+This module is responsible for generating sentence suggestions for a given patient care category.
+It uses the Gemini API to generate sentence suggestions based on the input sentence and the patient care category.
+
+Sources:
+- https://pypi.org/project/google-genai/ -> library to interface with Gemini model family API written by Google
+- https://github.com/rapidfuzz/RapidFuzz -> library to perform efficient string fuzzy searching for similarity in the English dataset of words
+- https://github.com/first20hours/google-10000-english/blob/master/google-10000-english.txt -> common English words dataset crowd-sourced from Google searches
+'''
+
 import json
 import os
 import rapidfuzz
@@ -28,6 +38,11 @@ Its important to keep in mind that suggestions relevant to the care category sho
 '''
 GEMINI_MODEL_NAME = 'gemini-2.0-flash'
 
+# default parameters
+DEFAULT_CARE_CATEGORY = 'general'
+DEFAULT_K_SIMILARITY = 4
+DEFAULT_SIMILARITY_THRESHOLD = 80
+
 
 def build_ai_system_config(patient_care_category: str):
     patient_care_category = patient_care_category.lower().strip()
@@ -39,8 +54,8 @@ def build_ai_system_config(patient_care_category: str):
     )
 
 
-def get_sentence_suggestions_given_sentence(sentence: str, patient_care_categort: str = "general") -> list[str]:
-    system_config = build_ai_system_config(patient_care_categort)
+def get_sentence_suggestions_given_sentence(sentence: str, patient_care_category: str = DEFAULT_CARE_CATEGORY) -> list[str]:
+    system_config = build_ai_system_config(patient_care_category)
     response = gemini_client.models.generate_content(
         model=GEMINI_MODEL_NAME,
         config=system_config,
@@ -50,12 +65,12 @@ def get_sentence_suggestions_given_sentence(sentence: str, patient_care_categort
     return parse_markdown_json_block(response.text)
 
 
-def get_top_k_token_predictions(current_token: str, k: int = 4) -> list[str]:
+def get_top_k_token_predictions(current_token: str, k: int = DEFAULT_K_SIMILARITY) -> list[str]:
     cleaned_token = current_token.strip().lower()
     matching_tokens: list[str] = []
 
     for word in ENGLISH_WORDS:
-        if rapidfuzz.fuzz.ratio(cleaned_token, word) > 80 or word.startswith(cleaned_token):
+        if rapidfuzz.fuzz.ratio(cleaned_token, word) >= DEFAULT_SIMILARITY_THRESHOLD or word.startswith(cleaned_token):
             matching_tokens.append(word)
 
         if len(matching_tokens) >= k:

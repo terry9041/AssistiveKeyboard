@@ -1,7 +1,8 @@
 import toast from 'react-hot-toast';
 import CopyIcon from '../assets/copy.svg';
+import OutputPreviewModal from './OutputPreviewModal';
 
-const KeyboardOutput = ({ text }) => {
+const KeyboardOutput = ({ text, medicalTokens }) => {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -32,6 +33,7 @@ const KeyboardOutput = ({ text }) => {
             <img src={CopyIcon} alt="Copy" className="w-6 h-6 bg-white" />
           </button>
         </div>
+        <OutputPreviewModal text={text} medicalTokens={medicalTokens} />
       </div>
     </div>
   );
