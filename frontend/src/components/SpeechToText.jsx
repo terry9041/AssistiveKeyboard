@@ -157,8 +157,11 @@ const SpeechToText = ({ updateText, updateMedicalTokens }) => {
   }
 
   return (
-    <button onClick={toggleRecording} className={`bg-white text-black px-4 py-2 rounded `}>
-      {isRecording ? 'Stop Recording' : 'Start Recording'}
+    <button
+      onClick={toggleRecording}
+      className={`bg-white text-black px-4 py-2 rounded `}
+    >
+      {isRecording ? 'Stop Recording Speech' : 'Start Recording Speech'}
     </button>
   );
 };
