@@ -1,102 +1,111 @@
-Hello World from Ronney
-Hello World from Abdullah
-Hello World from Terry
-Hello World from Derek
-Hello World from Tanish
+# Assistive Keyboard for Communication Disabilities
 
-# SFU CMPT 340 Project Template -- Replace with project title
-This repository is a template for your CMPT 340 course project.
-Replace the title with your project title, and **add a snappy acronym that people remember (mnemonic)**.
-
-Add a 1-2 line summary of your project here.
-
-## Important Links
-
-| [Timesheet](https://1sfu-my.sharepoint.com/:x:/g/personal/hamarneh_sfu_ca/EYLoITjG9LdCgTSV3OqsmlMBaAJyqy889ZjZqkhl6pIWCQ?e=m4BZTq) | [Slack channel](https://cmpt340spring2025.slack.com/archives/C0870N9F8ES) | [Project report](https://www.overleaf.com/5663815226shwxhbsybrbm#defc1a) |
-|-----------|---------------|-------------------------|
-
-
-- Timesheet: Link your timesheet (pinned in your project's Slack channel) where you track per student the time and tasks completed/participated for this project/
-- Slack channel: Link your private Slack project channel.
-- Project report: Link your Overleaf project report document.
-
-
-## Video/demo/GIF
-Record a short video (1:40 - 2 minutes maximum) or gif or a simple screen recording or even using PowerPoint with audio or with text, showcasing your work.
-
+An assistive keyboard for patients with communication disabilities, built with an NLP interface for common language interactions.
 
 ## Table of Contents
-1. [Demo](#demo)
+- [Project Overview](#project-overview)
+- [Deployment](#deployment)
+- [Tech Stack](#tech-stack)
+- [Setup Instructions](#setup-instructions)
+- [Usage](#usage)
+- [Contributing](#contributing)
+- [License](#license)
 
-2. [Installation](#installation)
+## Project Overview
 
-3. [Reproducing this project](#repro)
+This project aims to create an assistive keyboard to help patients with communication disabilities. It features a Natural Language Processing (NLP) interface that facilitates common language interactions, making it easier for users to communicate effectively. The project also integrates with WebGazer, a web-based gaze tracking library that enables users to interact with the interface using eye movements.
 
-4. [Guidance](#guide)
+### Key Features
 
+- **NLP Interface**: Utilizes advanced NLP techniques to predict and suggest common phrases, reducing the effort required for patients to communicate.
+- **Gaze Tracking**: Integrates WebGazer to allow users to control the keyboard and select options using their eye movements, providing an alternative input method for those with limited mobility.
+- **Voice Input**: Allows users to input text using their voice, providing another accessible input option.
+- **Customizable Interface**: Includes options for high contrast and dark mode to accommodate different visual preferences and needs.
+- **Customizable Vocabulary**: Allows caregivers and users to customize the vocabulary and phrases used by the NLP model to better suit individual needs.
+- **Cross-Platform Compatibility**: Built with web technologies to ensure compatibility across different devices and operating systems.
+- **Secure and Private**: Ensures user data and interactions are secure and private, adhering to best practices in data security.
 
-<a name="demo"></a>
-## 1. Example demo
+## Deployment
 
-A minimal example to showcase your work
+The project is deployed and can be accessed at the following link:
+[Deployment Link](#)
 
-```python
-from amazing import amazingexample
-imgs = amazingexample.demo()
-for img in imgs:
-    view(img)
-```
+## Tech Stack
 
-### What to find where
+The project is built using the following technologies:
+- **Frontend**: ReactJS, TailwindCSS, Vite
+- **Backend**: FastAPI
+- **Machine Learning**: Whisper model from HuggingFace
+- **Gaze Tracking**: WebGazer
+- **Other**: Dockerfile for containerization
+- **API**: Gemini 2.5 Pro
 
-Explain briefly what files are found where
+## Setup Instructions
 
-```bash
-repository
-├── src                          ## source code of the package itself
-├── scripts                      ## scripts, if needed
-├── docs                         ## If needed, documentation   
-├── README.md                    ## You are here
-├── requirements.yml             ## If you use conda
-```
+### Prerequisites
 
-<a name="installation"></a>
+- Docker and Docker Compose installed
+- Gemini API key
 
-## 2. Installation
+### Steps
 
-Provide sufficient instructions to reproduce and install your project. 
-Provide _exact_ versions, test on CSIL or reference workstations.
+1. Clone the repository:
+    ```bash
+    git clone https://github.com/sfu-cmpt340/2025_1_project_18.git
+    cd 2025_1_project_18
+    ```
 
-```bash
-git clone $THISREPO
-cd $THISREPO
-conda env create -f requirements.yml
-conda activate amazing
-```
+2. Create a `.env` file at the root level and add your Gemini API key:
+    ```env
+    GEMINI_API_KEY=your_gemini_api_key_here
+    ```
 
-<a name="repro"></a>
-## 3. Reproduction
-Demonstrate how your work can be reproduced, e.g. the results in your report.
-```bash
-mkdir tmp && cd tmp
-wget https://yourstorageisourbusiness.com/dataset.zip
-unzip dataset.zip
-conda activate amazing
-python evaluate.py --epochs=10 --data=/in/put/dir
-```
-Data can be found at ...
-Output will be saved in ...
+3. Run the setup script:
+    ```bash
+    ./setup.sh
+    ```
 
-<a name="guide"></a>
-## 4. Guidance
+### What the Setup Script Does:
 
-- Use [git](https://git-scm.com/book/en/v2)
-    - Do NOT use history re-editing (rebase)
-    - Commit messages should be informative:
-        - No: 'this should fix it', 'bump' commit messages
-        - Yes: 'Resolve invalid API call in updating X'
-    - Do NOT include IDE folders (.idea), or hidden files. Update your .gitignore where needed.
-    - Do NOT use the repository to upload data
-- Use [VSCode](https://code.visualstudio.com/) or a similarly powerful IDE
-- Use [Copilot for free](https://dev.to/twizelissa/how-to-enable-github-copilot-for-free-as-student-4kal)
-- Sign up for [GitHub Education](https://education.github.com/) 
+- **Frontend Setup**:
+  - Navigates to the `frontend` directory.
+  - Installs the necessary frontend dependencies using `npm install`.
+
+- **Backend Setup**:
+  - Navigates to the `backend` directory.
+  - Creates a Python virtual environment.
+  - Activates the virtual environment.
+  - Installs the `whisper-cpp-python` package with specific build options.
+  - Installs other backend dependencies from the `requirements.txt`.
+  - Deactivates the virtual environment.
+
+- **Model Download**:
+  - Downloads the specified Whisper model from HuggingFace and saves it in the `pretrained_weights` directory.
+
+## Usage
+
+To run the project, you can use Docker Compose:
+
+1. At the root level of the project, run:
+    ```bash
+    docker compose up
+    ```
+
+2. To stop the project, run:
+    ```bash
+    docker compose down
+    ```
+
+## Contributing
+
+We welcome contributions from the community. If you would like to contribute, please follow these steps:
+
+1. Fork the repository.
+2. Create a new branch (`git checkout -b feature-branch`).
+3. Make your changes and commit them (`git commit -am 'Add new feature'`).
+4. Push to the branch (`git push origin feature-branch`).
+5. Create a new Pull Request.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more information.
