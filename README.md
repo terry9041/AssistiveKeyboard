@@ -37,15 +37,19 @@ The project is built using the following technologies:
 - **Frontend**: JavaScript, ReactJS, TailwindCSS, Vite
 - **Backend**: Python, FastAPI, 
 - **Machine Learning**: Whisper CPP model from HuggingFace and WebGazer.js
-- **Third-party API**: Gemini 2.5 Pro
+- **Third-party LLM API**: Gemini 2.5 Pro
 - **Other**: Docker for containerization of application components
 
 ## Setup Instructions
 
 ### Prerequisites
 
-- Option 1: Docker and Docker Compose installed
-- Option 2: Have Node, NPM, Python 3.11+, Pip, FFMPEG installed
+#### Software
+- Option 1: Docker and Docker Compose installed to run components in isolated container environment
+- Option 2: Node, NPM, Python 3.11+, PIP, FFMPEG installed on machine
+
+#### Google Gemini LLM API key
+- You can log into Google AI Studio with your account, and gneerate a free API key here: https://aistudio.google.com/app/apikey
 
 ### Steps
 
@@ -80,7 +84,7 @@ The project is built using the following technologies:
 
 3. Run the setup script:
     ```bash
-    chmod +x
+    chmod +x setup.sh
     ./setup.sh
     ```
 
@@ -95,7 +99,7 @@ The project is built using the following technologies:
   - Creates a Python virtual environment.
   - Activates the virtual environment.
   - Installs the `whisper-cpp-python` package with specific build options.
-  - Installs other backend dependencies from the `requirements.txt`.
+  - Installs other backend dependencies from the `requirements.txt` with `pip install -r requirements.txt`.
   - Deactivates the virtual environment.
 
 - **Model Download**:
@@ -131,3 +135,16 @@ We welcome contributions from the community. If you would like to contribute, pl
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more information.
+
+## References:
+
+- [Whisper CPP Python binding](https://github.com/carloscdias/whisper-cpp-python)
+- [Hugging face models for Whisper CPP](https://huggingface.co/ggerganov/whisper.cpp)
+- [FFMPEG Audio Resampling Docs](https://ffmpeg.org/ffmpeg-resampler.html)
+- [Librosa Scientific Audio Processing Docs](https://librosa.org/doc/latest/index.html)
+- [Text Streaming Article over FastAPI endpoint](https://medium.com/@ab.hassanein/streaming-responses-in-fastapi-d6a3397a4b7b)
+- [MediaRecorder class MDN official docs](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder)
+- [SpeechRecognition class MDC official docs](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
+- [WebGazerJS library](https://webgazer.cs.brown.edu/)
+- [Google Gemini API Text Generation Docs](https://ai.google.dev/gemini-api/docs/text-generation)
+- [TextBlob NLP Library Docs](https://textblob.readthedocs.io/en/dev/)
