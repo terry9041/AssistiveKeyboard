@@ -30,6 +30,9 @@ This project aims to create an assistive keyboard to help patients with communic
 The project is deployed and can be accessed at the following links:
 - [Frontend User Interface](https://keyboard.neetbyte.fun)
 - [Backend API Docs](https://keyboardapi.neetbyte.fun/docs)
+
+*Note: Since the applications are hosted on one of your group member's Linux VPS, you might experience increased latency with the Whisper CPP model, as it provides inference through CPU*
+We recommend cloning and running the project components locally in a build mode for the optimal experience.
  
 ## Tech Stack
 
@@ -148,3 +151,5 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 - [WebGazerJS library](https://webgazer.cs.brown.edu/)
 - [Google Gemini API Text Generation Docs](https://ai.google.dev/gemini-api/docs/text-generation)
 - [TextBlob NLP Library Docs](https://textblob.readthedocs.io/en/dev/)
+- [Common Medical words dataset from Kaggle](https://www.kaggle.com/datasets/raunakpandey030/common-medical-words)
+- [Top 10,000 Most Common words dataset sourced from Google](https://github.com/first20hours/google-10000-english/blob/master/google-10000-english.txt)
