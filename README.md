@@ -5,7 +5,7 @@ An assistive keyboard for patients with communication disabilities, built with a
 ## Table of Contents
 
 - [Project Overview](#project-overview)
-- [Application System Design Diagram](#system-design-diagram)
+- [Application System Design Diagram](#application-system-design-diagram)
 - [Deployment](#deployment)
 - [Tech Stack](#tech-stack)
 - [Setup Instructions](#setup-instructions)
@@ -39,6 +39,7 @@ The project is deployed and can be accessed at the following links:
 - [Backend API Docs](https://keyboardapi.neetbyte.fun/docs)
 
 _Note: Since the applications are hosted on one of your group member's Linux VPS, you might experience increased latency with the Whisper CPP model, as it provides inference through CPU_
+
 We recommend cloning and running the project components locally in a build mode for the optimal experience.
 
 ## Tech Stack
