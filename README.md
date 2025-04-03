@@ -3,7 +3,9 @@
 An assistive keyboard for patients with communication disabilities, built with an NLP interface for common language interactions.
 
 ## Table of Contents
+
 - [Project Overview](#project-overview)
+- [Application System Design Diagram](#system-design-diagram)
 - [Deployment](#deployment)
 - [Tech Stack](#tech-stack)
 - [Setup Instructions](#setup-instructions)
@@ -25,20 +27,26 @@ This project aims to create an assistive keyboard to help patients with communic
 - **Cross-Platform Compatibility**: Built with web technologies to ensure compatibility across different devices and operating systems.
 - **Secure and Private**: Ensures user data and interactions are secure and private, adhering to best practices in data security.
 
+## Application System Design Diagram
+
+![](docs/app_system_design.png)
+
 ## Deployment
 
 The project is deployed and can be accessed at the following links:
+
 - [Frontend User Interface](https://keyboard.neetbyte.fun)
 - [Backend API Docs](https://keyboardapi.neetbyte.fun/docs)
 
-*Note: Since the applications are hosted on one of your group member's Linux VPS, you might experience increased latency with the Whisper CPP model, as it provides inference through CPU*
+_Note: Since the applications are hosted on one of your group member's Linux VPS, you might experience increased latency with the Whisper CPP model, as it provides inference through CPU_
 We recommend cloning and running the project components locally in a build mode for the optimal experience.
- 
+
 ## Tech Stack
 
 The project is built using the following technologies:
+
 - **Frontend**: JavaScript, ReactJS, TailwindCSS, Vite
-- **Backend**: Python, FastAPI, 
+- **Backend**: Python, FastAPI,
 - **Machine Learning**: Whisper CPP model from HuggingFace and WebGazer.js
 - **Third-party LLM API**: Gemini 2.5 Pro
 - **Other**: Docker for containerization of application components
@@ -48,56 +56,62 @@ The project is built using the following technologies:
 ### Prerequisites
 
 #### Software
+
 - Option 1: Docker and Docker Compose installed to run components in isolated container environment
 - Option 2: Node, NPM, Python 3.11+, PIP, FFMPEG installed on machine
 
 #### Google Gemini LLM API key
+
 - You can log into Google AI Studio with your account, and gneerate a free API key here: https://aistudio.google.com/app/apikey
 
 ### Steps
 
 1. Clone the repository:
-    ```bash
-    git clone https://github.com/sfu-cmpt340/2025_1_project_18.git
-    cd 2025_1_project_18
-    ```
+
+   ```bash
+   git clone https://github.com/sfu-cmpt340/2025_1_project_18.git
+   cd 2025_1_project_18
+   ```
 
 2. Create two `.env` files in `/frontend` and `/backend` folders, relative to the root and follow the `template.env` key=value pairs:
-    ```bash
-    cd frontend
-    touch .env
-    cd ../backend
-    touch .env
-    ```
 
-    ```env
-    # backend values:
-    GOOGLE_GENAI_API_KEY=your-gemini-api-key
-    MODE=dev/production
-    PORT=integer-port-value-free-on-machine
-    FRONTEND_APP_URL=url-with-http-protocol
-    WHISPER_MAXIMUM_THREADS_USAGE=integer-for-thread-usage
-    WHISPER_MODEL_NAME=file-name-pretrained-weights-folder
-    ```
-    
-    ```env
-    # frontend values
-    VITE_BACKEND_API_BASE_URL=url-with-http-protocol
-    ```
+   ```bash
+   cd frontend
+   touch .env
+   cd ../backend
+   touch .env
+   ```
+
+   ```env
+   # backend values:
+   GOOGLE_GENAI_API_KEY=your-gemini-api-key
+   MODE=dev/production
+   PORT=integer-port-value-free-on-machine
+   FRONTEND_APP_URL=url-with-http-protocol
+   WHISPER_MAXIMUM_THREADS_USAGE=integer-for-thread-usage
+   WHISPER_MODEL_NAME=file-name-pretrained-weights-folder
+   ```
+
+   ```env
+   # frontend values
+   VITE_BACKEND_API_BASE_URL=url-with-http-protocol
+   ```
 
 3. Run the setup script:
-    ```bash
-    chmod +x setup.sh
-    ./setup.sh
-    ```
+   ```bash
+   chmod +x setup.sh
+   ./setup.sh
+   ```
 
 ### What the Setup Script Does:
 
 - **Frontend Setup**:
+
   - Navigates to the `frontend` directory.
   - Installs the necessary frontend dependencies using `npm install`.
 
 - **Backend Setup**:
+
   - Navigates to the `backend` directory.
   - Creates a Python virtual environment.
   - Activates the virtual environment.
@@ -106,6 +120,7 @@ The project is built using the following technologies:
   - Deactivates the virtual environment.
 
 - **Model Download**:
+
   - Downloads the specified Whisper model from HuggingFace and saves it in the `backend/pretrained_weights` directory.
 
 - **Note**:
@@ -116,14 +131,15 @@ The project is built using the following technologies:
 To run the project, you can use Docker Compose:
 
 1. At the root level of the project, run:
-    ```bash
-    docker compose up
-    ```
+
+   ```bash
+   docker compose up
+   ```
 
 2. To stop the project, run:
-    ```bash
-    docker compose down
-    ```
+   ```bash
+   docker compose down
+   ```
 
 ## Contributing
 
@@ -153,3 +169,4 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 - [TextBlob NLP Library Docs](https://textblob.readthedocs.io/en/dev/)
 - [Common Medical words dataset from Kaggle](https://www.kaggle.com/datasets/raunakpandey030/common-medical-words)
 - [Top 10,000 Most Common words dataset sourced from Google](https://github.com/first20hours/google-10000-english/blob/master/google-10000-english.txt)
+- [Software to create system design application diagram](https://www.eraser.io/)
