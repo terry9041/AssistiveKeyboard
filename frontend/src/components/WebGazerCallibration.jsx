@@ -52,14 +52,14 @@ const WebGazerCallibration = ({ onComplete }) => {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black opacity-90 z-1">
       <div
-        className="w-5 h-5 rounded-full bg-yellow-500 outline-black outline-2 cursor-pointer absolute z-2"
+        className="w-5 h-5 rounded-full bg-yellow-500 outline-white outline-2 cursor-pointer absolute z-2"
         style={{ left: x, top: y, transform: 'translate(-50%, -50%)' }}
         onClick={handleClick}
       />
       
       <div className="absolute top-12 w-full flex justify-center px-4 z-1">
         <div className="bg-black/60 text-white text-lg font-semibold px-4 py-2 rounded-lg shadow-md backdrop-blur-md">
-          Click the red dots to calibrate ({clickCount}/{maxClicksPerPoint})
+          Click the yellow dots to calibrate ({clickCount}/{maxClicksPerPoint})
         </div>
       </div>
     </div>
