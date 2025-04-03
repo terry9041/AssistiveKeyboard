@@ -73,19 +73,11 @@ button {
 }
 
 #webgazerVideoContainer {
-  width: 250px !important;
-  height: 170px !important;
-  position: fixed !important;
+  transform: scale(0.68);
   border-radius: 8px;
   overflow: hidden;
+  transform-origin: top left;
+  z-index: 40;
 }
 
 
-#webgazerVideoFeed,
-#webgazerFaceOverlay {
-  width: 250px !important;
-  height: 170px !important;
-  position: absolute !important;
-  top: 0;
-  left: 0;
-}
