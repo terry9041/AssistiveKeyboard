@@ -14,9 +14,10 @@ RUN apt-get update && \
     apt-get install -y ffmpeg gcc curl build-essential && \
     rm -rf /var/lib/apt/lists/*
 
-# install python dependencies
+# install python dependencies and textblob datasets that are relevant
 RUN SKBUILD_CONFIGURE_OPTIONS="-DCMAKE_POLICY_VERSION_MINIMUM=3.5" pip install whisper-cpp-python
 RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m textblob.download_corpora
 
 # install ggml model for whisper
 RUN mkdir -p pretrained_weights && \
