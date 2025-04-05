@@ -10,6 +10,7 @@ python -m venv venv
 source venv/bin/activate
 SKBUILD_CONFIGURE_OPTIONS="-DCMAKE_POLICY_VERSION_MINIMUM=3.5" pip install whisper-cpp-python
 pip install -r requirements.txt
+python -m textblob.download_corpora
 deactivate
 
 
