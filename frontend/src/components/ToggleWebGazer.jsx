@@ -7,21 +7,37 @@ import useWebGazer from '../hooks/eyetracker';
 import WebGazerCallibration from './WebGazerCallibration';
 
 const ToggleWebGazer = ({ onGaze }) => {
-  const [isTracking, setIsTracking] = useState(false);
-  const [isCalibrating, setIsCalibrating] = useState(false);
+  const [trackingState, setTrackingState] = useState('idle');
   const [showInstructions, setShowInstructions] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  // Initialize tracking after confirming the constructions
-  useWebGazer(onGaze, isTracking && !showInstructions);
+  const isTracking = trackingState !== 'idle';
+  const isCalibrating = trackingState === 'calibrating';
+
+  useWebGazer({
+    enabled: isTracking,
+    onGaze: trackingState === 'tracking' ? onGaze : undefined,
+    onReady: () => setTrackingState('calibrating'),
+    onError: (error) => {
+      console.error('WebGazer failed to start:', error);
+      const isTimeout = error instanceof Error && error.message.includes('timed out');
+      setErrorMessage(
+        isTimeout
+          ? 'Camera video did not become ready. Retry in Chrome or Edge and confirm camera access for localhost.'
+          : 'Unable to start eye tracking. Check camera permission and try again.',
+      );
+      setTrackingState('idle');
+    },
+  });
 
   // Initial part of tracking flow
   // Start flow if not in any part of flow, if we are then stop everything
   const toggleInstructions = () => {
-    if (isTracking || isCalibrating || showInstructions) {
-      setIsCalibrating(false);
+    if (isTracking || showInstructions) {
       setShowInstructions(false);
-      setIsTracking(false);
+      setTrackingState('idle');
     } else {
+      setErrorMessage('');
       setShowInstructions(true);
     }
   };
@@ -30,15 +46,13 @@ const ToggleWebGazer = ({ onGaze }) => {
   // Starts callibration and tracking
   const handleStartCalibration = () => {
     setShowInstructions(false);
-    setIsCalibrating(true);
-    setIsTracking(true);
+    setTrackingState('starting');
   };
 
 
   // Called for after callibration is done
   const handleCalibrationComplete = () => {
-    setIsTracking(true);
-    setIsCalibrating(false);
+    setTrackingState('tracking');
   };
 
   return (
@@ -58,23 +72,41 @@ const ToggleWebGazer = ({ onGaze }) => {
                 <li>This helps calibrate the eye tracker to your gaze accurately.</li>
                 </ol>
             </div>
-            <button
-              onClick={handleStartCalibration}
-              className="mt-4 px-4 py-2 bg-blue-600 text-black rounded-lg hover:bg-blue-700 transition"
-            >
-              OK, Got it!
-            </button>
+            <div className="flex justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={toggleInstructions}
+                className="px-4 py-2 text-black rounded-lg bg-gray-200 hover:bg-gray-300 transition"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleStartCalibration}
+                className="px-4 py-2 bg-blue-600 text-black rounded-lg hover:bg-blue-700 transition"
+              >
+                OK, Got it!
+              </button>
+            </div>
           </div>
         </div>
       )}
       
       {isCalibrating && <WebGazerCallibration onComplete={handleCalibrationComplete} />}
-      <button
-        onClick={toggleInstructions}
-        className={`bg-white text-black px-4 py-2 rounded `}
-      >
-        {isTracking ? 'Stop Eye Tracking' : 'Start Eye Tracking'}
-      </button>
+      <div className="flex flex-col items-end gap-1">
+        <button
+          onClick={toggleInstructions}
+          className="bg-white text-black px-4 py-2 rounded"
+        >
+          {isTracking ? 'Stop Eye Tracking' : 'Start Eye Tracking'}
+        </button>
+        {trackingState === 'starting' && (
+          <span className="text-sm text-gray-700" role="status">Starting camera…</span>
+        )}
+        {errorMessage && (
+          <span className="max-w-64 text-right text-sm text-red-700" role="alert">{errorMessage}</span>
+        )}
+      </div>
     </>
   );
 };

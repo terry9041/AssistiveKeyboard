@@ -3,6 +3,7 @@
  *  */
 
 import { useState } from 'react';
+import webgazer from 'webgazer';
 
 
 //Predefined calibration points that we can change whenver
@@ -29,9 +30,7 @@ const WebGazerCallibration = ({ onComplete }) => {
     const x = e.clientX;
     const y = e.clientY;
 
-    if (window.webgazer) {
-      window.webgazer.recordScreenPosition(x, y, 'click');
-    }
+    webgazer.recordScreenPosition(x, y, 'click');
 
     const nextCount = clickCount + 1;
     if (nextCount >= maxClicksPerPoint) {
@@ -50,14 +49,16 @@ const WebGazerCallibration = ({ onComplete }) => {
   const { x, y } = calibrationPoints[currentPointIndex];
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black opacity-90 z-1">
-      <div
-        className="w-5 h-5 rounded-full bg-yellow-500 outline-white outline-2 cursor-pointer absolute z-2"
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90">
+      <button
+        type="button"
+        aria-label={`Calibration point ${currentPointIndex + 1} of ${calibrationPoints.length}`}
+        className="absolute z-[60] h-5 w-5 cursor-pointer rounded-full border-2 border-white bg-yellow-500"
         style={{ left: x, top: y, transform: 'translate(-50%, -50%)' }}
         onClick={handleClick}
       />
       
-      <div className="absolute top-12 w-full flex justify-center px-4 z-1">
+      <div className="absolute top-12 z-[60] flex w-full justify-center px-4">
         <div className="bg-black/60 text-white text-lg font-semibold px-4 py-2 rounded-lg shadow-md backdrop-blur-md">
           Click the yellow dots to calibrate ({clickCount}/{maxClicksPerPoint})
         </div>
@@ -68,4 +69,3 @@ const WebGazerCallibration = ({ onComplete }) => {
 };
 
 export default WebGazerCallibration;
-

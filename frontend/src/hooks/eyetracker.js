@@ -7,45 +7,93 @@
  * - https://github.com/brownhci/WebGazer
  *  */ 
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import webgazer from 'webgazer';
 
-export default function useWebGazer(onGaze, isTracking) {
+const WEBGAZER_MEDIAPIPE_ASSET_URL =
+  import.meta.env.VITE_WEBGAZER_MEDIAPIPE_ASSET_URL ??
+  '/mediapipe/face_mesh';
+
+export default function useWebGazer({ enabled, onGaze, onReady, onError }) {
+  const gazeListenerRef = useRef(onGaze);
+  const readyHandlerRef = useRef(onReady);
+  const errorHandlerRef = useRef(onError);
+
   useEffect(() => {
-    // Wait until WebGazer is available
-    if (!window.webgazer || !isTracking) {
-      console.warn('WebGazer not loaded.');
+    gazeListenerRef.current = onGaze;
+    readyHandlerRef.current = onReady;
+    errorHandlerRef.current = onError;
+  }, [onError, onGaze, onReady]);
+
+  useEffect(() => {
+    if (!enabled) {
       return;
     }
-    // window.webgazer.clearData();
-    // localStorage.removeItem('webgazerGlobalData');
-    // localStorage.removeItem('webgazerGlobalRegressionData');
-    
-    // Begin tracking
-    window.webgazer
-      .setGazeListener((data) => {
-        if (data && onGaze) {
-          onGaze(data);
-          console.log(data);
-        }
-      })
-      .begin()
-      .then(() => {
-        console.log('WebGazer started');
-      })
-      .catch((err) => {
-        console.error('WebGazer failed to start:', err);
-      });
 
-    // Safe cleanup to stop tracking and clear listeners
-    return () => {
+    let cancelled = false;
+    let readinessTimer;
+    let startupFailed = false;
+
+    const reportStartupError = (error) => {
+      if (cancelled || startupFailed) {
+        return;
+      }
+
+      startupFailed = true;
+      clearTimeout(readinessTimer);
+      errorHandlerRef.current?.(error);
+    };
+
+    const startTracking = () => {
       try {
-        window.webgazer?.clearGazeListener();
-        if (window.webgazer?.end) {
-          window.webgazer.end();
+        webgazer.params.faceMeshSolutionPath = WEBGAZER_MEDIAPIPE_ASSET_URL;
+
+        const startupPromise = webgazer
+          .setGazeListener((data) => gazeListenerRef.current?.(data))
+          .showVideoPreview(true)
+          .showPredictionPoints(false)
+          .begin(reportStartupError);
+
+        startupPromise.catch(reportStartupError);
+
+        const startedAt = Date.now();
+        const waitUntilReady = () => {
+          if (cancelled || startupFailed) {
+            return;
+          }
+
+          if (webgazer.isReady()) {
+            readyHandlerRef.current?.();
+            return;
+          }
+
+          if (Date.now() - startedAt > 15000) {
+            reportStartupError(new Error('WebGazer camera startup timed out.'));
+            return;
+          }
+
+          readinessTimer = setTimeout(waitUntilReady, 100);
+        };
+
+        waitUntilReady();
+      } catch (error) {
+        reportStartupError(error);
+      }
+    };
+
+    startTracking();
+
+    return () => {
+      cancelled = true;
+      clearTimeout(readinessTimer);
+      try {
+        webgazer.clearGazeListener();
+        if (document.getElementById('webgazerVideoContainer')) {
+          webgazer.end();
         }
       } catch (err) {
         console.warn('WebGazer cleanup failed:', err);
       }
     };
-  }, [onGaze, isTracking]);
+  }, [enabled]);
 }

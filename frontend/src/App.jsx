@@ -3,8 +3,7 @@ import KeyboardGroups from './components/KeyboardGroups';
 import SentenceSuggestions from './components/SentenceSuggestions';
 import { formatCategory, getTokens } from './utils/strings';
 import './App.css';
-import useWebGazer from './hooks/eyetracker';
-import { useRef, useEffect, useState } from 'react';
+import { useCallback, useRef, useEffect, useState } from 'react';
 import { CARE_CATEGORIES, MAXIMUM_TOKEN_SUGGESTIONS } from './utils/constants';
 import { fetchSentenceSuggestions, fetchTokenSuggestions } from './utils/api';
 import { Toaster } from 'react-hot-toast';
@@ -23,6 +22,7 @@ const App = () => {
   const dwellTime = 500; //in milliseconds
   const gazeStartTimeRef = useRef(null);
   const currentTargetRef = useRef(null);
+  const gazeActivatedRef = useRef(false);
 
   useEffect(() => {
     if (text.length === 0) {
@@ -35,17 +35,26 @@ const App = () => {
     const textTokens = getTokens(text);
     const lastToken = textTokens[textTokens.length - 1].trim();
 
+    let active = true;
     setSentenceSuggestionsLoading(true);
-    fetchSentenceSuggestions(text, selectedCareCategory)
-      .then((suggestions) => {
-        setSentenceSuggestionsLoading(false);
-        if (suggestions) {
-          setSentenceSuggestions(suggestions);
-        }
-      })
-      .catch(() => {
-        setSentenceSuggestionsLoading(false);
-      });
+    const sentenceSuggestionTimer = setTimeout(() => {
+      fetchSentenceSuggestions(text, selectedCareCategory)
+        .then((suggestions) => {
+          if (active && suggestions) {
+            setSentenceSuggestions(suggestions);
+          }
+        })
+        .catch(() => {
+          if (active) {
+            setSentenceSuggestions([]);
+          }
+        })
+        .finally(() => {
+          if (active) {
+            setSentenceSuggestionsLoading(false);
+          }
+        });
+    }, 600);
 
     if (lastToken.length > 0) {
       fetchTokenSuggestions(lastToken, MAXIMUM_TOKEN_SUGGESTIONS).then((suggestions) => {
@@ -54,36 +63,50 @@ const App = () => {
         }
       });
     }
+
+    return () => {
+      active = false;
+      clearTimeout(sentenceSuggestionTimer);
+    };
   }, [selectedCareCategory, text]);
 
   //TODO: create a toggle eye tracking button and a callibration step
-  const handleGaze = (gaze) => {
-    const buttons = document.querySelectorAll('button');
-
-    for (const btn of buttons) {
-      const rect = btn.getBoundingClientRect();
-      const { x, y } = gaze;
-
-      const inBounds = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
-
-      if (inBounds) {
-        btn.classList.add('gaze-hover');
-        if (currentTargetRef.current !== btn) {
-          currentTargetRef.current = btn;
-          gazeStartTimeRef.current = Date.now();
-        } else if (Date.now() - gazeStartTimeRef.current > dwellTime) {
-          btn.click();
-          gazeStartTimeRef.current = null;
-          currentTargetRef.current = null;
-        }
-        return;
-      } else {
-        btn.classList.remove('gaze-hover');
-      }
+  const handleGaze = useCallback((gaze) => {
+    if (!Number.isFinite(gaze?.x) || !Number.isFinite(gaze?.y)) {
+      return;
     }
-    currentTargetRef.current = null;
-    gazeStartTimeRef.current = null;
-  };
+
+    const buttons = Array.from(document.querySelectorAll('button'));
+    const target = buttons.find((button) => {
+      if (button.disabled) {
+        return false;
+      }
+
+      const rect = button.getBoundingClientRect();
+      return gaze.x >= rect.left && gaze.x <= rect.right && gaze.y >= rect.top && gaze.y <= rect.bottom;
+    });
+
+    buttons.forEach((button) => button.classList.toggle('gaze-hover', button === target));
+
+    if (!target) {
+      currentTargetRef.current = null;
+      gazeStartTimeRef.current = null;
+      gazeActivatedRef.current = false;
+      return;
+    }
+
+    if (currentTargetRef.current !== target) {
+      currentTargetRef.current = target;
+      gazeStartTimeRef.current = Date.now();
+      gazeActivatedRef.current = false;
+      return;
+    }
+
+    if (!gazeActivatedRef.current && Date.now() - gazeStartTimeRef.current >= dwellTime) {
+      gazeActivatedRef.current = true;
+      target.click();
+    }
+  }, []);
 
   return (
     <div className={`flex flex-col h-screen ${highContrast ? 'high-contrast' : ''}`}>

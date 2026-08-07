@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "prepare:webgazer-assets": "node scripts/copy-webgazer-assets.mjs",
+    "dev": "npm run prepare:webgazer-assets && vite",
+    "build": "npm run prepare:webgazer-assets && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "format": "prettier --write ."
@@ -18,7 +19,8 @@
     "react-hot-toast": "^2.5.2",
     "react-loading-indicators": "^1.0.0",
     "react-modal": "^3.16.3",
-    "tailwindcss": "^4.0.15"
+    "tailwindcss": "^4.0.15",
+    "webgazer": "^3.5.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
